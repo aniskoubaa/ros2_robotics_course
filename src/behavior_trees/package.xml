@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>behavior_trees</name>
+  <version>1.0.0</version>
+  <description>Custom Nav2 behavior trees of the course and a launch file to run Nav2 with them (course 3, module 8)</description>
+  <maintainer email="anis.koubaa@gmail.com">Anis Koubaa</maintainer>
+  <license>CC-BY-NC-SA-4.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>nav2_goals_py</exec_depend>
+  <exec_depend>nav2_bt_navigator</exec_depend>
+  <exec_depend>nav2_behavior_tree</exec_depend>
+  <exec_depend>launch</exec_depend>
+
+  <test_depend>ament_cmake_pytest</test_depend>
+  <test_depend>nav2_behavior_tree</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

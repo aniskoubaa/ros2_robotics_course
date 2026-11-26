@@ -1,0 +1,149 @@
+#!/usr/bin/env bash
+# ros2_robotics_course -- one command for the simulators, the labs and the checks.
+# Run:  ./course help
+set -o pipefail   # (no -u: ROS setup.bash reads unset variables)
+COURSE_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+
+usage() {
+  cat <<'HELP'
+
+  ros2_robotics_course -- the commands you need
+
+    ./course sim turtle        turtlesim (course 1, course 2 module 1)
+    ./course sim world         TurtleBot3 world in Gazebo (course 2 modules 2-6, course 3)
+    ./course sim camera        TurtleBot3 Waffle facing two coloured balls (course 2 module 4)
+    ./course sim avoid         the obstacle arena (course 2 module 7, Lab c2_lab2)
+    ./course sim bug           the bug-algorithm arena (course 2 module 8, Lab c2_lab3)
+    ./course sim riotu         the riotu robot in Gazebo (course 3 module 4)
+    ./course sim map           SLAM: build a map of the TurtleBot3 world (course 3 module 5)
+    ./course sim nav           Nav2 on the saved map (course 3 module 6, Lab c3_lab2)
+         add  nogui  (no Gazebo window, faster on a weak PC)  or  rviz  (open RViz too)
+    ./course teleop            drive the TurtleBot3 with the keyboard
+    ./course teleop turtle     drive the turtle with the arrow keys
+    ./course stop              stop everything the course started
+
+    ./course check c2_lab2     test your lab code WITHOUT the simulator
+                               (labs: c1_lab1 c2_lab1 c2_lab2 c2_lab3 c3_lab1 c3_lab2)
+    ./course monitor c2_lab2   measure a live run for your report
+    ./course run <package> <program> [args]   same as  ros2 run
+
+    ./course build             rebuild the workspace (after you ADD a file)
+    ./course doctor            check that everything is installed and works
+    ./course submit c2_lab2 <ID>   pack your lab into ~/<lab>_<ID>.zip
+
+HELP
+}
+
+# A clean environment. Each line fixed a real failure:
+#  - conda / snap (VS Code) variables load the wrong libraries into Gazebo and colcon
+#  - Wayland: the Gazebo window often stays blank, so use X11 (xcb)
+#  - laptops with an NVIDIA card: render on it, not on the Intel chip
+clean_env() {
+  local v
+  for v in $(env | cut -d= -f1 | grep -E '^(CONDA|PYTHONPATH|PYTHONHOME|GTK_PATH|GTK_EXE_PREFIX|GIO_MODULE_DIR|LOCPATH|GSETTINGS_SCHEMA_DIR)'); do
+    unset "$v"
+  done
+  export PATH="$(echo "$PATH" | tr ':' '\n' | grep -v -E 'conda|anaconda|miniforge|/snap/' | paste -sd: -)"
+  # shellcheck disable=SC1091
+  source "$COURSE_DIR/scripts/course_env.sh"
+  if [[ "${XDG_SESSION_TYPE:-}" == "wayland" || -n "${WAYLAND_DISPLAY:-}" ]]; then
+    export QT_QPA_PLATFORM=xcb
+  fi
+  if command -v nvidia-smi >/dev/null 2>&1 && nvidia-smi -L 2>/dev/null | grep -q GPU; then
+    export __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia
+  fi
+}
+
+need_build() {
+  if [ ! -f "$COURSE_WS/install/setup.bash" ]; then
+    echo "  The workspace is not built yet. Run:  ./course build   (or ./install.sh)"
+    exit 1
+  fi
+}
+
+LABS="c1_lab1 c2_lab1 c2_lab2 c2_lab3 c3_lab1 c3_lab2"
+need_lab() {
+  [[ " $LABS " == *" ${1:-none} "* ]] || { echo "  usage: ./course $cmd <lab>   (labs: $LABS)"; exit 1; }
+}
+
+cmd="${1:-help}"; shift || true
+case "$cmd" in
+  sim)
+    clean_env; need_build
+    world="${1:-}"; shift || true
+    gui=true; rviz=""; extra=()
+    for a in "$@"; do
+      case "$a" in
+        nogui|headless) gui=false ;;
+        rviz) rviz=true ;;
+        *:=*) extra+=("$a") ;;
+      esac
+    done
+    echo "  Starting '$world' (the first start can take a minute). Ctrl-C here stops it."
+    case "$world" in
+      turtle)  exec ros2 run turtlesim turtlesim_node ;;
+      world)   exec ros2 launch nav2_goals_py tb3_world.launch.py gui:=$gui "${extra[@]}" ;;
+      camera)  exec ros2 launch robot_sensors_py camera_world.launch.py gui:=$gui "${extra[@]}" ;;
+      avoid)   exec ros2 launch course_worlds avoid_world.launch.py gui:=$gui rviz:=${rviz:-false} "${extra[@]}" ;;
+      bug)     exec ros2 launch course_worlds bug_world.launch.py gui:=$gui rviz:=${rviz:-false} "${extra[@]}" ;;
+      riotu)   exec ros2 launch riotu_description sim.launch.py gui:=$gui rviz:=${rviz:-false} "${extra[@]}" ;;
+      map)     exec ros2 launch nav2_goals_py mapping.launch.py rviz:=${rviz:-true} "${extra[@]}" ;;
+      nav)     exec ros2 launch nav2_goals_py navigation.launch.py rviz:=${rviz:-true} "${extra[@]}" ;;
+      *) echo "  usage: ./course sim turtle|world|camera|avoid|bug|riotu|map|nav [nogui] [rviz]"; exit 1 ;;
+    esac ;;
+  teleop)
+    clean_env
+    if [ "${1:-}" = turtle ]; then
+      echo "  Click THIS terminal, then use the arrow keys."
+      exec ros2 run turtlesim turtle_teleop_key
+    fi
+    echo "  Click THIS terminal, then:  w/x faster/slower,  a/d turn,  s or space = STOP"
+    exec ros2 run turtlebot3_teleop teleop_keyboard ;;
+  run)
+    clean_env; need_build
+    [ $# -ge 2 ] || { echo "  usage: ./course run <package> <program> [arguments]"; exit 1; }
+    exec ros2 run "$@" ;;
+  check)
+    clean_env
+    need_lab "${1:-}"
+    lab="$1"; shift
+    cd "$COURSE_DIR" || exit 1
+    echo "  Checking your $lab code (no simulator needed) ..."
+    echo
+    if python3 -m pytest -q "labs/tests/test_${lab}.py" "$@"; then
+      echo; echo "  ALL $lab CHECKS PASS. Now try it in the simulator."
+    else
+      echo; echo "  Not yet. Fix the first FAILED check, then run ./course check $lab again."
+      exit 1
+    fi ;;
+  monitor)
+    clean_env; need_build
+    need_lab "${1:-}"
+    lab="$1"; shift
+    exec ros2 run course_labs "${lab}_monitor" "$@" ;;
+  build)
+    clean_env
+    cd "$COURSE_WS" && colcon build --symlink-install --base-paths src/ros2_robotics_course ;;
+  stop)
+    pkill -INT -f '[r]os2 launch (course_worlds|nav2_goals_py|robot_sensors_py|riotu_description|behavior_trees|path_planning_py)'; sleep 2
+    pkill -f '[g]z sim'; pkill -f '[p]arameter_bridge'; pkill -f '[r]obot_state_publisher'
+    pkill -f '[t]eleop_keyboard'; pkill -f '[t]urtlesim_node'; pkill -f '[r]viz2'
+    pkill -f "[i]nstall/(course_labs|reactive_nav_py|reactive_nav_cpp|bug_algorithms_py|nav2_goals_py)/lib/"
+    echo "  stopped." ;;
+  doctor)
+    exec "$COURSE_DIR/check_setup.sh" "$@" ;;
+  submit)
+    need_lab "${1:-}"
+    lab="$1"; id="${2:-}"
+    [ -n "$id" ] || { echo "  usage: ./course submit $lab <your ID>"; exit 1; }
+    out="$HOME/${lab}_${id}.zip"
+    cd "$COURSE_DIR" || exit 1
+    files=$(ls src/course_labs/course_labs/${lab}_*.py 2>/dev/null | grep -v _monitor)
+    [ -d "labs/$lab" ] && files="$files labs/$lab"
+    [ -f "labs/launch/$lab.launch.py" ] && files="$files labs/launch/$lab.launch.py"
+    rm -f "$out"
+    zip -qr "$out" $files "labs/submission/$lab" && echo "  wrote $out -- check that your REPORT.md is filled in."
+    ;;
+  help|-h|--help) usage ;;
+  *) echo "  unknown command: $cmd"; usage; exit 1 ;;
+esac

@@ -1,0 +1,8 @@
+# ros2_robotics_course — course_interfaces/srv/AddTwoInts.srv
+# The client sends two integers; the server returns their sum (lessons 9c-9g).
+# Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
+
+int64 a
+int64 b
+---
+int64 sum

@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+# ros2_robotics_course — riotu_description/scripts/wave_joints
+# Move every joint of a robot model slowly, so RViz shows how each joint turns.
+# Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
+"""
+Publish a slow back-and-forth angle for every moving joint on /joint_states.
+
+    ros2 launch riotu_description display.launch.py joints:=wave
+    ros2 run riotu_description wave_joints            # if you start it yourself
+
+The node reads the model from /robot_description (robot_state_publisher sends it),
+finds the joints that can move (revolute, continuous, prismatic), and sends a
+sine wave for each one. robot_state_publisher turns those angles into /tf, and
+RViz draws the links moving.
+"""
+
+import math
+import xml.etree.ElementTree as ET
+
+import rclpy
+from rclpy.executors import ExternalShutdownException
+from rclpy.node import Node
+from rclpy.qos import DurabilityPolicy, QoSProfile
+from sensor_msgs.msg import JointState
+from std_msgs.msg import String
+
+MOVING = ('revolute', 'continuous', 'prismatic')
+
+
+class JointWaver(Node):
+
+    def __init__(self):
+        super().__init__('wave_joints')
+        self.joints = []           # (name, lowest, highest)
+        self.start = self.get_clock().now()
+        # /robot_description is sent once and kept (transient local).
+        latched = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
+        self.create_subscription(String, '/robot_description', self.read_model, latched)
+        self.publisher = self.create_publisher(JointState, '/joint_states', 10)
+        self.timer = self.create_timer(0.05, self.publish_angles)
+
+    def read_model(self, msg):
+        robot = ET.fromstring(msg.data)
+        self.joints = []
+        for joint in robot.findall('joint'):
+            if joint.get('type') not in MOVING:
+                continue
+            limit = joint.find('limit')
+            if joint.get('type') == 'continuous' or limit is None:
+                low, high = -math.pi, math.pi
+            else:
+                low, high = float(limit.get('lower')), float(limit.get('upper'))
+            self.joints.append((joint.get('name'), low, high))
+        names = ', '.join(name for name, _, _ in self.joints)
+        self.get_logger().info(f'moving joints: {names}')
+
+    def publish_angles(self):
+        t = (self.get_clock().now() - self.start).nanoseconds * 1e-9
+        msg = JointState()
+        msg.header.stamp = self.get_clock().now().to_msg()
+        for name, low, high in self.joints:
+            middle = (low + high) / 2.0
+            half_range = (high - low) / 2.0
+            msg.name.append(name)
+            msg.position.append(middle + half_range * math.sin(0.5 * t))
+        self.publisher.publish(msg)
+
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = JointWaver()
+    try:
+        rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+    finally:
+        node.destroy_node()
+        rclpy.try_shutdown()
+
+
+if __name__ == '__main__':
+    main()

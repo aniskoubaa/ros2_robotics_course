@@ -1,0 +1,9 @@
+# The TurtleBot3 world, mapped with Cartographer by mapping_tour (lesson 5b).
+# The map frame starts where the robot started: Gazebo (-2.0, -0.5) is (0, 0) here.
+image: tb3_world.pgm
+mode: trinary
+resolution: 0.050
+origin: [-1.220, -2.365, 0]
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.196

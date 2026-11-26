@@ -1,0 +1,23 @@
+<!--
+  ros2_robotics_course — behavior_trees/plan_follow_recover.xml
+  The example tree of lesson 8a: plan, follow, and recover with a Fallback.
+  Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
+
+  Tick by tick: the Fallback ticks the Sequence first. If planning or following
+  FAILS, the Fallback tries Spin; if Spin fails too, it tries BackUp.
+  Watch out (run it and see): when Spin SUCCEEDS, the Fallback succeeds, the whole
+  tree succeeds, and Nav2 reports the goal as SUCCEEDED although the robot never
+  reached it. The Nav2 trees use RecoveryNode instead (recovery_subtree.xml).
+-->
+<root BTCPP_format="4" main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <Fallback>
+      <Sequence>
+        <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased"/>
+        <FollowPath path="{path}" controller_id="FollowPath"/>
+      </Sequence>
+      <Spin spin_dist="1.57"/>
+      <BackUp backup_dist="0.30" backup_speed="0.15"/>
+    </Fallback>
+  </BehaviorTree>
+</root>

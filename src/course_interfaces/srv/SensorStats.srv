@@ -1,0 +1,10 @@
+# ros2_robotics_course — course_interfaces/srv/SensorStats.srv
+# Course 1 lab: ask the statistics node what it has seen so far.
+# Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
+
+# Request: nothing to send, the question is always "what do you know?"
+---
+int32 count              # readings received so far
+float32 mean_temperature # average temperature in degrees Celsius
+float32 max_temperature  # highest temperature seen
+int32 alarms             # readings above the temperature limit

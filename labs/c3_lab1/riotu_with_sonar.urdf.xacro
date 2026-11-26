@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!-- ros2_robotics_course — labs/c3_lab1/riotu_with_sonar.urdf.xacro
+     Course 3, Lab 1, part C: the riotu robot with a rear sonar (YOU write TODO 7).
+       xacro riotu_with_sonar.urdf.xacro > /tmp/sonar.urdf && check_urdf /tmp/sonar.urdf
+       ros2 launch riotu_description sim.launch.py model:=$PWD/riotu_with_sonar.urdf.xacro
+     Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0. -->
+<robot name="my_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- The whole riotu robot of module 4: chassis, wheels, camera, LiDAR, Gazebo plugins. -->
+  <xacro:include filename="$(find riotu_description)/urdf/robot_core.xacro"/>
+
+  <!-- A rear sonar: a small green box. -->
+  <link name="sonar_link">
+    <visual>
+      <geometry>
+        <box size="0.04 0.08 0.04"/>
+      </geometry>
+      <material name="green">
+        <color rgba="0.1 0.7 0.2 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <!-- TODO 7: attach sonar_link to base_link with a FIXED joint named sonar_joint.
+       Put it on the back face of the body (x = -0.2 m), 5 cm above the body centre
+       (z = 0.05 m), looking backwards (yaw = pi, about 3.1416 rad).
+       Without this joint the model has two root links and check_urdf refuses it. -->
+</robot>

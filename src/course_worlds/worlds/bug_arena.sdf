@@ -1,0 +1,216 @@
+<?xml version="1.0"?>
+<!--
+  ros2_robotics_course — course_worlds/worlds/bug_arena.sdf
+  Bug arena: a cup between S and G, and a closed room.
+  Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
+
+  The world of course 2, module 8 (lessons 8a to 8d), and of Lab c2_lab3.
+
+    The CUP (orange) of lesson 8a: outer 2.5 m x 3.0 m, walls 0.5 m thick,
+    open toward the start. Inside: x 1.0 .. 3.0, y -1.0 .. 1.0.
+        Start S = (0, 0), goal G = (5, 0) behind the cup (yellow pad).
+        Bug0 drives into the cup and loops; Bug1 and Bug2 reach G.
+    The closed ROOM (purple): outer 1.2 m x 1.2 m, walls 0.15 m, centre
+        (0, 3.2). Goal G = (0, 3.2) inside it cannot be reached: Bug2
+        comes back to its hit point and reports UNREACHABLE.
+    The arena walls (grey): x -2 .. 7, y -3 .. 5.
+
+  The ground and the sun are written here (nothing is downloaded), so the
+  world also starts in a lab with no internet. Units: metres. The robot
+  spawns at the world origin facing +x, so the odom frame = the world frame.
+-->
+<sdf version="1.8">
+  <world name="default">
+    <scene>
+      <shadows>0</shadows>
+      <ambient>0.6 0.6 0.6 1</ambient>
+      <background>0.8 0.85 0.9 1</background>
+    </scene>
+    <physics type="ode">
+      <real_time_update_rate>1000.0</real_time_update_rate>
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+    <light type="directional" name="sun">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry>
+          <material><ambient>0.85 0.85 0.85 1</ambient><diffuse>0.85 0.85 0.85 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <!-- the arena: x -2 .. 7, y -3 .. 5 -->
+    <model name="arena_south">
+      <static>true</static>
+      <pose>2.500 -3.100 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>9.400 0.200 0.5</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>9.400 0.200 0.5</size></box></geometry>
+          <material><ambient>0.55 0.58 0.62 1</ambient><diffuse>0.55 0.58 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="arena_north">
+      <static>true</static>
+      <pose>2.500 5.100 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>9.400 0.200 0.5</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>9.400 0.200 0.5</size></box></geometry>
+          <material><ambient>0.55 0.58 0.62 1</ambient><diffuse>0.55 0.58 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="arena_west">
+      <static>true</static>
+      <pose>-2.100 1.000 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.200 8.000 0.5</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.200 8.000 0.5</size></box></geometry>
+          <material><ambient>0.55 0.58 0.62 1</ambient><diffuse>0.55 0.58 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="arena_east">
+      <static>true</static>
+      <pose>7.100 1.000 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.200 8.000 0.5</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.200 8.000 0.5</size></box></geometry>
+          <material><ambient>0.55 0.58 0.62 1</ambient><diffuse>0.55 0.58 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <!-- the cup: back wall x 3.0 .. 3.5, arms y 1.0 .. 1.5 and -1.5 .. -1.0, open toward S -->
+    <model name="cup_back">
+      <static>true</static>
+      <pose>3.250 0.000 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.500 3.000 0.5</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.500 3.000 0.5</size></box></geometry>
+          <material><ambient>0.95 0.55 0.1 1</ambient><diffuse>0.95 0.55 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="cup_arm_left">
+      <static>true</static>
+      <pose>2.000 1.250 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>2.000 0.500 0.5</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>2.000 0.500 0.5</size></box></geometry>
+          <material><ambient>0.95 0.55 0.1 1</ambient><diffuse>0.95 0.55 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="cup_arm_right">
+      <static>true</static>
+      <pose>2.000 -1.250 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>2.000 0.500 0.5</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>2.000 0.500 0.5</size></box></geometry>
+          <material><ambient>0.95 0.55 0.1 1</ambient><diffuse>0.95 0.55 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <!-- the closed room: outer 1.2 m x 1.2 m centred at (0, 3.2), walls 0.15 m -->
+    <model name="room_south">
+      <static>true</static>
+      <pose>0.000 2.675 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>1.200 0.150 0.5</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>1.200 0.150 0.5</size></box></geometry>
+          <material><ambient>0.55 0.3 0.75 1</ambient><diffuse>0.55 0.3 0.75 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="room_north">
+      <static>true</static>
+      <pose>0.000 3.725 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>1.200 0.150 0.5</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>1.200 0.150 0.5</size></box></geometry>
+          <material><ambient>0.55 0.3 0.75 1</ambient><diffuse>0.55 0.3 0.75 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="room_west">
+      <static>true</static>
+      <pose>-0.525 3.200 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.150 0.900 0.5</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.150 0.900 0.5</size></box></geometry>
+          <material><ambient>0.55 0.3 0.75 1</ambient><diffuse>0.55 0.3 0.75 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="room_east">
+      <static>true</static>
+      <pose>0.525 3.200 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.150 0.900 0.5</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.150 0.900 0.5</size></box></geometry>
+          <material><ambient>0.55 0.3 0.75 1</ambient><diffuse>0.55 0.3 0.75 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <!-- floor pads, visual only: S (blue), G (yellow), the goal in the room (yellow) -->
+    <model name="pad_start">
+      <static>true</static>
+      <pose>0.000 0.000 0.001 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><cylinder><radius>0.18</radius><length>0.002</length></cylinder></geometry>
+          <material><ambient>0.2 0.45 0.85 1</ambient><diffuse>0.2 0.45 0.85 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="pad_goal">
+      <static>true</static>
+      <pose>5.000 0.000 0.001 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><cylinder><radius>0.18</radius><length>0.002</length></cylinder></geometry>
+          <material><ambient>1.0 0.8 0.0 1</ambient><diffuse>1.0 0.8 0.0 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="pad_goal_room">
+      <static>true</static>
+      <pose>0.000 3.200 0.001 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><cylinder><radius>0.18</radius><length>0.002</length></cylinder></geometry>
+          <material><ambient>1.0 0.8 0.0 1</ambient><diffuse>1.0 0.8 0.0 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

@@ -1,0 +1,48 @@
+<!--
+  ros2_robotics_course — behavior_trees/recovery_subtree.xml
+  Navigate with replanning, and recover when it fails, written as two subtrees (lessons 8b, 8c).
+  Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
+
+  MainTree     RecoveryNode: tick Navigate; if it fails, tick Recovery once, then
+               try Navigate again, at most 4 times. Only then does the goal fail.
+  Navigate     replan once per second (RateController) while FollowPath drives.
+  Recovery     RoundRobin: a different action on each failure:
+               1 clear both costmaps, 2 spin 90 degrees, 3 wait 3 s, 4 back up 0.3 m.
+  SubTree ... _autoremap="true": the subtree shares the blackboard ({goal}, {path}).
+-->
+<root BTCPP_format="4" main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <RecoveryNode number_of_retries="4" name="NavigateRecovery">
+      <SubTree ID="Navigate" _autoremap="true"/>
+      <SubTree ID="Recovery" _autoremap="true"/>
+    </RecoveryNode>
+  </BehaviorTree>
+
+  <BehaviorTree ID="Navigate">
+    <PipelineSequence name="NavigateWithReplanning">
+      <RateController hz="1.0">
+        <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased"
+            error_code_id="{compute_path_error_code}"/>
+      </RateController>
+      <FollowPath path="{path}" controller_id="FollowPath"
+          error_code_id="{follow_path_error_code}"/>
+    </PipelineSequence>
+  </BehaviorTree>
+
+  <BehaviorTree ID="Recovery">
+    <ReactiveFallback name="RecoveryFallback">
+      <GoalUpdated/>
+      <RoundRobin name="RecoveryActions">
+        <Sequence name="ClearingActions">
+          <ClearEntireCostmap name="ClearLocalCostmap"
+              service_name="local_costmap/clear_entirely_local_costmap"/>
+          <ClearEntireCostmap name="ClearGlobalCostmap"
+              service_name="global_costmap/clear_entirely_global_costmap"/>
+        </Sequence>
+        <Spin spin_dist="1.57" error_code_id="{spin_error_code}"/>
+        <Wait wait_duration="3.0"/>
+        <BackUp backup_dist="0.30" backup_speed="0.15" error_code_id="{backup_error_code}"/>
+      </RoundRobin>
+    </ReactiveFallback>
+  </BehaviorTree>
+</root>

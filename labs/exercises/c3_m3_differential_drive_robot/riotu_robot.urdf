@@ -1,0 +1,99 @@
+<?xml version='1.0'?>
+<!-- STARTER, Lab m3: the riotu robot as a plain URDF (course 3, Module 3, lessons 3a-3c).
+     The chassis (with its castors) and the LEFT wheel are done. Complete the TODOs, then:
+       check_urdf riotu_robot.urdf
+       ros2 run riotu_description check_model (option: file, see the lab sheet)
+     Front is +x, left is +y. The chassis frame is at the centre of the body box.
+     Check it:  check_urdf riotu_robot.urdf
+     Show it:   ros2 launch riotu_description display.launch.py model:=riotu_robot.urdf
+     Module 4 turns this file into Xacro (riotu_robot.urdf.xacro) and adds the
+     Gazebo Harmonic systems. -->
+<robot name="my_robot">
+
+  <material name="white"><color rgba="1.0 1.0 1.0 1.0"/></material>
+  <material name="orange"><color rgba="1.0 0.55 0.1 1.0"/></material>
+  <material name="blue"><color rgba="0.2 0.35 0.8 1.0"/></material>
+  <material name="red"><color rgba="0.85 0.1 0.1 1.0"/></material>
+
+  <!-- chassis: a box 0.4 x 0.2 x 0.1 m, 15 kg, with two castor spheres -->
+  <link name='chassis'>
+    <inertial>
+      <mass value="15.0"/>
+      <origin xyz="0.0 0 0" rpy=" 0 0 0"/>
+      <inertia ixx="0.1" ixy="0" ixz="0" iyy="0.1" iyz="0" izz="0.1"/>
+    </inertial>
+    <collision name='chassis_collision'>
+      <origin xyz="0 0 0" rpy=" 0 0 0"/>
+      <geometry><box size=".4 .2 .1"/></geometry>
+    </collision>
+    <visual name='chassis_visual'>
+      <origin xyz="0 0 0" rpy=" 0 0 0"/>
+      <geometry><box size=".4 .2 .1"/></geometry>
+      <material name="white"/>
+    </visual>
+    <visual name='back_castor_visual'>
+      <origin xyz="-0.15 0 -0.05" rpy=" 0 0 0"/>
+      <geometry><sphere radius="0.05"/></geometry>
+      <material name="orange"/>
+    </visual>
+    <collision name='back_castor_collision'>
+      <origin xyz="-0.15 0 -0.05" rpy=" 0 0 0"/>
+      <geometry><sphere radius="0.0499"/></geometry>
+    </collision>
+    <visual name='front_castor_visual'>
+      <origin xyz="0.15 0 -0.05" rpy=" 0 0 0"/>
+      <geometry><sphere radius="0.05"/></geometry>
+      <material name="orange"/>
+    </visual>
+    <collision name='front_castor_collision'>
+      <origin xyz="0.15 0 -0.05" rpy=" 0 0 0"/>
+      <geometry><sphere radius="0.0499"/></geometry>
+    </collision>
+  </link>
+
+  <!--This is the link for left wheel-->
+  <link name="left_wheel_link">
+    <inertial>
+      <mass value="5.0"/>
+      <origin xyz="0.0 0 0" rpy=" 0 0 0"/>
+      <inertia ixx="0.1" ixy="0" ixz="0" iyy="0.1" iyz="0" izz="0.1"/>
+    </inertial>
+    <collision name='left_wheel_collision'>
+      <origin xyz="0 0 0" rpy=" 0 1.5707 1.5707"/>
+      <geometry><cylinder length="0.05" radius="0.1"/></geometry>
+    </collision>
+    <visual name='left_wheel_visual'>
+      <origin xyz="0 0 0" rpy=" 0 1.5707 1.5707"/>
+      <geometry><cylinder length="0.05" radius="0.08"/></geometry>
+      <material name="blue"/>
+    </visual>
+  </link>
+
+  <!--This is for joint of left wheel-->
+  <joint type="continuous" name="left_wheel_joint">
+    <origin xyz="0 0.15 0" rpy="0 0 0"/>
+    <child link="left_wheel_link"/>
+    <parent link="chassis"/>
+    <axis xyz="0 1 0" rpy="0 0 0"/>
+    <limit effort="10000" velocity="1000"/>
+    <dynamics damping="1.0" friction="1.0"/>
+  </joint>
+
+    <!-- TODO 1 (lesson 3b): the right wheel link "right_wheel_link".
+       Same tags and numbers as left_wheel_link; names right_wheel_collision, right_wheel_visual. -->
+
+  <!-- TODO 2 (lesson 3b): the joint "right_wheel_joint", type continuous, parent chassis.
+       Where is the right wheel? Mirror the left joint. Which axis makes a positive speed
+       drive the robot FORWARD on both sides? -->
+
+  <!-- TODO 3 (lesson 3c): the camera link "riotu_camera_link": a 0.05 m cube, mass 0.1,
+       inertia 1e-6, material red. -->
+
+  <!-- TODO 4 (lesson 3c): the fixed joint "camera_joint" that puts the cube centre on the
+       FRONT FACE of the chassis (the chassis box is 0.4 m long). -->
+
+  <!-- TODO 5 (lesson 3c): the LiDAR link "riotu_lidar_link" (visual: the mesh
+       package://riotu_description/meshes/hokuyo.dae; collision: a 0.1 m box; mass 1e-5)
+       and the fixed joint "riotu_lidar_joint": 0.15 m forward, on the TOP FACE. -->
+
+</robot>

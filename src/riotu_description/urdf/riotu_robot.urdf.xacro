@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!-- ros2_robotics_course — riotu_description/urdf/riotu_robot.urdf.xacro
+     The riotu robot, main Xacro file (module 4, lesson 4c).
+     Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0. -->
+<!-- The riotu robot, main Xacro file (course 3, Module 4, lesson 4c).
+     It only includes robot_core.xacro, which includes robot.gazebo.xacro at its end.
+       xacro riotu_robot.urdf.xacro > /tmp/riotu.urdf && check_urdf /tmp/riotu.urdf
+       ros2 run riotu_description check_model          (plugin numbers = URDF geometry?)
+       ros2 launch riotu_description display.launch.py (RViz2)
+       ros2 launch riotu_description sim.launch.py     (Gazebo Harmonic) -->
+<robot name="my_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+ <xacro:include filename="$(find riotu_description)/urdf/robot_core.xacro" />
+
+</robot>

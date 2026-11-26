@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<!-- STARTER, Lab m4: main Xacro file. Nothing to change here.
+     In the course package this line reads
+       <xacro:include filename="$(find riotu_description)/urdf/robot_core.xacro" />
+     Here the four starter files sit in one folder, so the include uses a relative name:
+     xacro looks for it next to this file. -->
+<robot name="my_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+ <xacro:include filename="robot_core.xacro" />
+
+</robot>

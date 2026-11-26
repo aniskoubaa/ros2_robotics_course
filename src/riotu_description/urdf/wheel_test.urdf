@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<!-- ros2_robotics_course — riotu_description/urdf/wheel_test.urdf
+     Lesson 2c: a wheel needs a CONTINUOUS joint (no limits). With type="revolute"
+     and no <limit>, check_urdf refuses the file.
+       check_urdf wheel_test.urdf
+     Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0. -->
+<robot name="wheel_test">
+
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="0.4 0.2 0.1"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <!-- The wheel: a cylinder turned on its side (roll 90 degrees). -->
+  <link name="wheel_left_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.1" length="0.05"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <joint name="wheel_left_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="wheel_left_link"/>
+    <origin xyz="0 0.15 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+</robot>

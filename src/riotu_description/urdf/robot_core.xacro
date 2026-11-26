@@ -1,0 +1,154 @@
+<?xml version="1.0"?>
+<!-- ros2_robotics_course — riotu_description/urdf/robot_core.xacro
+     Links and joints of the riotu robot, every number once (module 4).
+     Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0. -->
+<!-- The URDF of module 3,
+     with every number written ONCE as a property. The Gazebo file at the end reads the
+     same properties, so the drive plugin cannot disagree with the wheels.
+     Fix (2026-11-02): the Gazebo Classic version of the course gave the drive plugin
+     wheel_separation 0.270 and wheel_diameter 0.1525, but the wheels below are 0.30 m
+     apart with radius 0.1 m. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ===== every number once ===== -->
+  <xacro:property name="chassis_length"  value="0.4"/>
+  <xacro:property name="chassis_width"   value="0.2"/>
+  <xacro:property name="chassis_height"  value="0.1"/>
+  <xacro:property name="chassis_mass"    value="15.0"/>
+  <xacro:property name="wheel_radius"    value="0.1"/>    <!-- collision: Gazebo rolls on it -->
+  <xacro:property name="wheel_visual_r"  value="0.08"/>   <!-- what RViz2 draws -->
+  <xacro:property name="wheel_width"     value="0.05"/>
+  <xacro:property name="wheel_y"         value="0.15"/>   <!-- wheel separation = 2 * wheel_y -->
+  <xacro:property name="wheel_mass"      value="5.0"/>
+  <xacro:property name="castor_x"        value="0.15"/>
+  <xacro:property name="castor_radius"   value="0.05"/>
+  <xacro:property name="lidar_x"         value="0.15"/>
+
+  <material name="white"><color rgba="1.0 1.0 1.0 1.0"/></material>
+  <material name="orange"><color rgba="1.0 0.55 0.1 1.0"/></material>
+  <material name="blue"><color rgba="0.2 0.35 0.8 1.0"/></material>
+  <material name="red"><color rgba="0.85 0.1 0.1 1.0"/></material>
+
+  <!-- Base Link: an empty root on the floor, one wheel radius below the body centre.
+       The drive plugin moves this frame: odom -> chassis. -->
+  <link name="chassis"/>
+
+  <joint name="chassis_joint" type="fixed">
+    <origin xyz="0 0 ${wheel_radius}" rpy="0 0 0" />
+    <parent link="chassis"/>
+    <child link="base_link" />
+  </joint>
+
+  <!-- CHASSIS: the body box and the two castor spheres -->
+  <link name='base_link'>
+    <inertial>
+      <mass value="${chassis_mass}"/>
+      <origin xyz="0.0 0 0" rpy=" 0 0 0"/>
+      <inertia ixx="0.1" ixy="0" ixz="0" iyy="0.1" iyz="0" izz="0.1"/>
+    </inertial>
+    <collision name='base_link_collision'>
+      <origin xyz="0 0 0" rpy=" 0 0 0"/>
+      <geometry><box size="${chassis_length} ${chassis_width} ${chassis_height}"/></geometry>
+    </collision>
+    <visual name='base_link_visual'>
+      <origin xyz="0 0 0" rpy=" 0 0 0"/>
+      <geometry><box size="${chassis_length} ${chassis_width} ${chassis_height}"/></geometry>
+      <material name="white"/>
+    </visual>
+    <xacro:macro name="castor" params="side x">
+      <visual name='${side}_castor_visual'>
+        <origin xyz="${x} 0 ${-chassis_height/2}" rpy=" 0 0 0"/>
+        <geometry><sphere radius="${castor_radius}"/></geometry>
+        <material name="orange"/>
+      </visual>
+      <collision name='${side}_castor_collision'>
+        <origin xyz="${x} 0 ${-chassis_height/2}" rpy=" 0 0 0"/>
+        <geometry><sphere radius="${castor_radius - 0.0001}"/></geometry>
+      </collision>
+    </xacro:macro>
+    <xacro:castor side="back"  x="${-castor_x}"/>
+    <xacro:castor side="front" x="${castor_x}"/>
+  </link>
+
+  <!-- One wheel macro, used twice: the two wheels cannot drift apart. -->
+  <xacro:macro name="wheel" params="side y">
+    <link name="${side}_wheel_link">
+      <inertial>
+        <mass value="${wheel_mass}"/>
+        <origin xyz="0.0 0 0" rpy=" 0 0 0"/>
+        <inertia ixx="0.1" ixy="0" ixz="0" iyy="0.1" iyz="0" izz="0.1"/>
+      </inertial>
+      <collision name='${side}_wheel_collision'>
+        <origin xyz="0 0 0" rpy=" 0 ${pi/2} ${pi/2}"/>
+        <geometry><cylinder length="${wheel_width}" radius="${wheel_radius}"/></geometry>
+      </collision>
+      <visual name='${side}_wheel_visual'>
+        <origin xyz="0 0 0" rpy=" 0 ${pi/2} ${pi/2}"/>
+        <geometry><cylinder length="${wheel_width}" radius="${wheel_visual_r}"/></geometry>
+        <material name="blue"/>
+      </visual>
+    </link>
+    <joint type="continuous" name="${side}_wheel_joint">
+      <origin xyz="0 ${y} 0" rpy="0 0 0"/>
+      <child link="${side}_wheel_link"/>
+      <parent link="base_link"/>
+      <axis xyz="0 1 0" rpy="0 0 0"/>
+      <limit effort="10000" velocity="1000"/>
+      <dynamics damping="1.0" friction="1.0"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:wheel side="left"  y="${wheel_y}"/>
+  <xacro:wheel side="right" y="${-wheel_y}"/>
+
+  <!-- camera: a 5 cm cube on the front face -->
+  <link name="riotu_camera_link">
+    <inertial>
+      <mass value="0.1"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>
+    </inertial>
+    <visual name='riotu_camera_visual'>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.05 0.05 0.05"/></geometry>
+      <material name="red"/>
+    </visual>
+    <collision name='riotu_camera_collision'>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><box size="0.05 0.05 0.05"/></geometry>
+    </collision>
+  </link>
+  <joint type="fixed" name="camera_joint">
+    <origin xyz="${chassis_length/2} 0 0" rpy="0 0 0"/>
+    <child link="riotu_camera_link"/>
+    <parent link="base_link"/>
+  </joint>
+
+  <!-- LiDAR: a mesh to see, a box to touch, on the top face -->
+  <link name="riotu_lidar_link">
+    <inertial>
+      <mass value="1e-5"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>
+    </inertial>
+    <visual name='riotu_lidar_visual'>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://riotu_description/meshes/hokuyo.dae"/>
+      </geometry>
+    </visual>
+    <collision name='riotu_lidar_collision'>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry><box size="0.1 0.1 0.1"/></geometry>
+    </collision>
+  </link>
+  <joint type="fixed" name="riotu_lidar_joint">
+    <origin xyz="${lidar_x} 0 ${chassis_height/2}" rpy="0 0 0"/>
+    <child link="riotu_lidar_link"/>
+    <parent link="base_link"/>
+  </joint>
+
+  <!-- Last: the Gazebo file uses the properties above, so it must come after them. -->
+  <xacro:include filename="$(find riotu_description)/urdf/robot.gazebo.xacro" />
+
+</robot>

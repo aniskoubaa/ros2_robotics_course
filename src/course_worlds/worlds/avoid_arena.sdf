@@ -1,0 +1,192 @@
+<?xml version="1.0"?>
+<!--
+  ros2_robotics_course — course_worlds/worlds/avoid_arena.sdf
+  Avoidance arena: a 6 m x 6 m room with obstacles.
+  Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
+
+  The world of course 2, module 7 (lesson 7b), and of Lab c2_lab2.
+
+    A 6 m x 6 m room (grey walls) with eight obstacles: boxes and
+    cylinders, and two boxes 0.8 m apart (a narrow passage). The robot
+    starts at the centre facing +x, with a cylinder 0.9 m ahead, and
+    wanders without a goal.
+
+  The ground and the sun are written here (nothing is downloaded), so the
+  world also starts in a lab with no internet. Units: metres. The robot
+  spawns at the world origin facing +x, so the odom frame = the world frame.
+-->
+<sdf version="1.8">
+  <world name="default">
+    <scene>
+      <shadows>0</shadows>
+      <ambient>0.6 0.6 0.6 1</ambient>
+      <background>0.8 0.85 0.9 1</background>
+    </scene>
+    <physics type="ode">
+      <real_time_update_rate>1000.0</real_time_update_rate>
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+    <light type="directional" name="sun">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry>
+          <material><ambient>0.85 0.85 0.85 1</ambient><diffuse>0.85 0.85 0.85 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <!-- the room: x -3 .. 3, y -3 .. 3 -->
+    <model name="room_south">
+      <static>true</static>
+      <pose>0.000 -3.100 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>6.400 0.200 0.5</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>6.400 0.200 0.5</size></box></geometry>
+          <material><ambient>0.55 0.58 0.62 1</ambient><diffuse>0.55 0.58 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="room_north">
+      <static>true</static>
+      <pose>0.000 3.100 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>6.400 0.200 0.5</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>6.400 0.200 0.5</size></box></geometry>
+          <material><ambient>0.55 0.58 0.62 1</ambient><diffuse>0.55 0.58 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="room_west">
+      <static>true</static>
+      <pose>-3.100 0.000 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.200 6.000 0.5</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.200 6.000 0.5</size></box></geometry>
+          <material><ambient>0.55 0.58 0.62 1</ambient><diffuse>0.55 0.58 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="room_east">
+      <static>true</static>
+      <pose>3.100 0.000 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.200 6.000 0.5</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.200 6.000 0.5</size></box></geometry>
+          <material><ambient>0.55 0.58 0.62 1</ambient><diffuse>0.55 0.58 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <!-- obstacles -->
+    <model name="box_a">
+      <static>true</static>
+      <pose>1.600 1.300 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.600 0.600 0.5</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.600 0.600 0.5</size></box></geometry>
+          <material><ambient>0.95 0.55 0.1 1</ambient><diffuse>0.95 0.55 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="cyl_a">
+      <static>true</static>
+      <pose>-1.200 1.500 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cylinder><radius>0.25</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.25</radius><length>0.5</length></cylinder></geometry>
+          <material><ambient>0.2 0.45 0.85 1</ambient><diffuse>0.2 0.45 0.85 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="box_b">
+      <static>true</static>
+      <pose>2.100 -1.100 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.400 1.000 0.5</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.400 1.000 0.5</size></box></geometry>
+          <material><ambient>0.95 0.55 0.1 1</ambient><diffuse>0.95 0.55 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="cyl_b">
+      <static>true</static>
+      <pose>-1.600 -1.400 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cylinder><radius>0.3</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.3</radius><length>0.5</length></cylinder></geometry>
+          <material><ambient>0.2 0.45 0.85 1</ambient><diffuse>0.2 0.45 0.85 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="cyl_c">
+      <static>true</static>
+      <pose>1.100 0.000 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cylinder><radius>0.2</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.2</radius><length>0.5</length></cylinder></geometry>
+          <material><ambient>0.2 0.45 0.85 1</ambient><diffuse>0.2 0.45 0.85 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="box_c">
+      <static>true</static>
+      <pose>-2.200 0.300 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.500 0.800 0.5</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.500 0.800 0.5</size></box></geometry>
+          <material><ambient>0.95 0.55 0.1 1</ambient><diffuse>0.95 0.55 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <!-- the narrow passage: a gap of 0.8 m between two boxes -->
+    <model name="pass_left">
+      <static>true</static>
+      <pose>-0.200 -2.400 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.600 1.000 0.5</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.600 1.000 0.5</size></box></geometry>
+          <material><ambient>0.55 0.3 0.75 1</ambient><diffuse>0.55 0.3 0.75 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="pass_right">
+      <static>true</static>
+      <pose>1.200 -2.400 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.600 1.000 0.5</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>0.600 1.000 0.5</size></box></geometry>
+          <material><ambient>0.55 0.3 0.75 1</ambient><diffuse>0.55 0.3 0.75 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

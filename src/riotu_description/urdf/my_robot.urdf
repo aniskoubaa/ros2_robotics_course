@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<!-- ros2_robotics_course — riotu_description/urdf/my_robot.urdf
+     The first URDF of lesson 2b: one box, one moving link, one revolute joint.
+       check_urdf my_robot.urdf
+       ros2 launch riotu_description display.launch.py model:=my_robot.urdf
+     Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0. -->
+<robot name="my_robot">
+
+  <!-- The base: a red cube, 1 m on each side. -->
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="1 1 1"/>
+      </geometry>
+      <material name="red">
+        <color rgba="1 0 0 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="1 1 1"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- link1: a blue arm standing on top of the cube. -->
+  <link name="link1">
+    <visual>
+      <origin xyz="0.2 0 0.05" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.05" length="0.4"/>
+      </geometry>
+      <material name="blue">
+        <color rgba="0.2 0.35 0.8 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <!-- A revolute joint turns about one axis, between two limits (radians). -->
+  <joint name="joint1" type="revolute">
+    <parent link="base_link"/>
+    <child link="link1"/>
+    <origin xyz="0 0 0.5" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="1.0"/>
+  </joint>
+
+</robot>

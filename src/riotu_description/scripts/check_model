@@ -1,0 +1,7 @@
+#!/usr/bin/env python3
+# ros2_robotics_course — riotu_description/scripts/check_model
+# Command-line entry of model_check: ros2 run riotu_description check_model [--file F]
+# Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
+from riotu_description.model_check import main
+
+main()

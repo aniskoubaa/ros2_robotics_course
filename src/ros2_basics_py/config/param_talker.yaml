@@ -1,0 +1,7 @@
+# ros2_robotics_course — ros2_basics_py/config/param_talker.yaml
+# Parameters of param_talker, loaded by launch/param_talker.launch.py.
+# The first key is the node name; ros__parameters holds the values.
+param_talker:
+  ros__parameters:
+    greeting: "Hello from a YAML file"
+    period: 1.0

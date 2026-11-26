@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A simple stand-in for a Hokuyo LiDAR: an octagonal prism, radius 0.025 m, height 0.07 m,
+     standing on the link origin. Generated for the riotu_description course package. -->
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+  <asset>
+    <contributor><authoring_tool>riotu_description</authoring_tool></contributor>
+    <created>2026-11-02T00:00:00</created>
+    <modified>2026-11-02T00:00:00</modified>
+    <unit name="meter" meter="1"/>
+    <up_axis>Z_UP</up_axis>
+  </asset>
+  <library_effects>
+    <effect id="dark-effect">
+      <profile_COMMON><technique sid="common"><lambert>
+        <diffuse><color sid="diffuse">0.12 0.12 0.12 1</color></diffuse>
+      </lambert></technique></profile_COMMON>
+    </effect>
+  </library_effects>
+  <library_materials>
+    <material id="dark-material" name="dark"><instance_effect url="#dark-effect"/></material>
+  </library_materials>
+  <library_geometries>
+    <geometry id="hokuyo-mesh" name="hokuyo">
+      <mesh>
+        <source id="hokuyo-positions">
+          <float_array id="hokuyo-positions-array" count="54">0.02500 0.00000 0.00000 0.01768 0.01768 0.00000 0.00000 0.02500 0.00000 -0.01768 0.01768 0.00000 -0.02500 0.00000 0.00000 -0.01768 -0.01768 0.00000 -0.00000 -0.02500 0.00000 0.01768 -0.01768 0.00000 0.02500 0.00000 0.07000 0.01768 0.01768 0.07000 0.00000 0.02500 0.07000 -0.01768 0.01768 0.07000 -0.02500 0.00000 0.07000 -0.01768 -0.01768 0.07000 -0.00000 -0.02500 0.07000 0.01768 -0.01768 0.07000 0.00000 0.00000 0.00000 0.00000 0.00000 0.07000</float_array>
+          <technique_common>
+            <accessor source="#hokuyo-positions-array" count="18" stride="3">
+              <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+            </accessor>
+          </technique_common>
+        </source>
+        <vertices id="hokuyo-vertices"><input semantic="POSITION" source="#hokuyo-positions"/></vertices>
+        <triangles material="dark" count="32">
+          <input semantic="VERTEX" source="#hokuyo-vertices" offset="0"/>
+          <p>0 1 9 0 9 8 16 1 0 17 8 9 1 2 10 1 10 9 16 2 1 17 9 10 2 3 11 2 11 10 16 3 2 17 10 11 3 4 12 3 12 11 16 4 3 17 11 12 4 5 13 4 13 12 16 5 4 17 12 13 5 6 14 5 14 13 16 6 5 17 13 14 6 7 15 6 15 14 16 7 6 17 14 15 7 0 8 7 8 15 16 0 7 17 15 8</p>
+        </triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+  <library_visual_scenes>
+    <visual_scene id="Scene" name="Scene">
+      <node id="hokuyo" name="hokuyo" type="NODE">
+        <instance_geometry url="#hokuyo-mesh">
+          <bind_material><technique_common>
+            <instance_material symbol="dark" target="#dark-material"/>
+          </technique_common></bind_material>
+        </instance_geometry>
+      </node>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene><instance_visual_scene url="#Scene"/></scene>
+</COLLADA>

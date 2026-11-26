@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<!-- ros2_robotics_course — riotu_description/worlds/riotu_world.sdf
+     A small test world for the riotu robot (module 4).
+     Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0. -->
+<!-- A small test world for the riotu robot: a floor, a light, a wall in front,
+     a box and a shelf for the LiDAR and the camera to see.
+     The four systems below are required: physics, user commands (ros_gz_sim create
+     uses them), the scene broadcaster (the GUI) and the SENSORS system (without it
+     the camera and the LiDAR publish nothing). -->
+<sdf version="1.8">
+  <world name="riotu_world">
+    <scene>
+      <shadows>0</shadows>
+      <ambient>0.6 0.6 0.6 1</ambient>
+      <background>0.8 0.85 0.9 1</background>
+    </scene>
+    <physics type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <light type="directional" name="sun">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <direction>-0.4 0.2 -1</direction>
+    </light>
+
+    <model name="ground">
+      <static>true</static>
+      <link name="link">
+        <collision name="c"><geometry><plane><normal>0 0 1</normal><size>40 40</size></plane></geometry></collision>
+        <visual name="v">
+          <geometry><plane><normal>0 0 1</normal><size>40 40</size></plane></geometry>
+          <material><ambient>0.85 0.85 0.82 1</ambient><diffuse>0.85 0.85 0.82 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="brick_wall">
+      <static>true</static>
+      <pose>2.5 0 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.2 4.0 1.0</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.2 4.0 1.0</size></box></geometry>
+          <material><ambient>0.7 0.35 0.25 1</ambient><diffuse>0.7 0.35 0.25 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="shelf">
+      <static>true</static>
+      <pose>1.0 1.6 0.4 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.8 0.3 0.8</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.8 0.3 0.8</size></box></geometry>
+          <material><ambient>0.55 0.4 0.25 1</ambient><diffuse>0.55 0.4 0.25 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="box">
+      <static>true</static>
+      <pose>1.2 -1.0 0.2 0 0 0.4</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.4 0.4 0.4</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.4 0.4 0.4</size></box></geometry>
+          <material><ambient>0.3 0.4 0.8 1</ambient><diffuse>0.3 0.4 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+  </world>
+</sdf>

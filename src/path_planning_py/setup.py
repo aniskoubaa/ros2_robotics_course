@@ -22,7 +22,7 @@ setup(
     maintainer_email='anis.koubaa@gmail.com',
     description='BFS, Dijkstra and A* on the lesson grid and on a real map',
     license='CC-BY-NC-SA-4.0',
-    tests_require=['pytest'],
+    extras_require={'test': ['pytest']},
     entry_points={
         'console_scripts': [
             'plan_grid = path_planning_py.plan_grid:main',

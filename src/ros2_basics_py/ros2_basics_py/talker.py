@@ -1,5 +1,5 @@
 # ros2_robotics_course — ros2_basics_py/talker.py
-# The talker (lesson 8a): publishes 'Hello World: <i>' on the topic 'topic'
+# The talker (lesson 7a): publishes 'Hello World: <i>' on the topic 'topic'
 # (std_msgs/msg/String) every 0.5 s.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 import rclpy

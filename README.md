@@ -61,9 +61,9 @@ ros2 run bug_algorithms_py bug2 --ros-args -p goal_x:=5.0 -p goal_y:=0.0   # ter
 
 | Package | Language | What is inside | Course · module |
 |---|---|---|---|
-| [`course_interfaces`](src/course_interfaces) | msg/srv | `IoTSensor.msg`, `AddTwoInts.srv`, `AddThreeInts.srv`, `RectangleArea.srv`, `SensorStats.srv` | 1 · 8–9 |
-| [`ros2_basics_py`](src/ros2_basics_py) | Python | `hello_world`, `talker`, `listener`, `param_talker`, `iot_publisher`/`iot_subscriber`, `add_two_ints_server`/`client`, `rectangle_server`/`client`; launch files in Python, XML and YAML | 1 · 6–10 |
-| [`ros2_basics_cpp`](src/ros2_basics_cpp) | C++ | `hello_world`, `talker`, `listener`, `add_two_ints_server`/`client`, `iot_subscriber` | 1 · 8–9 |
+| [`course_interfaces`](src/course_interfaces) | msg/srv | `IoTSensor.msg`, `AddTwoInts.srv`, `AddThreeInts.srv`, `RectangleArea.srv`, `SensorStats.srv` | 1 · 7–8 |
+| [`ros2_basics_py`](src/ros2_basics_py) | Python | `hello_world`, `talker`, `listener`, `param_talker`, `iot_publisher`/`iot_subscriber`, `add_two_ints_server`/`client`, `rectangle_server`/`client`; launch files in Python, XML and YAML | 1 · 5–9 |
+| [`ros2_basics_cpp`](src/ros2_basics_cpp) | C++ | `hello_world`, `talker`, `listener`, `add_two_ints_server`/`client`, `iot_subscriber` | 1 · 7–8 |
 | [`turtle_motion_py`](src/turtle_motion_py) | Python | `mover`, `mover_timed`, `pose_reader`, `move_rotate`, `go_to_goal`, `spiral`, `grid`, PID: `drone_altitude`, `pid_altitude` | 2 · 1, 5 |
 | [`turtle_motion_cpp`](src/turtle_motion_cpp) | C++ | `mover_timed`, `go_to_goal` | 2 · 1 |
 | [`robot_sensors_py`](src/robot_sensors_py) | Python | `odom_reader`, `imu_reader`, `scan_info`, `color_filter` (OpenCV); `camera_world.launch.py` | 2 · 2–4 |

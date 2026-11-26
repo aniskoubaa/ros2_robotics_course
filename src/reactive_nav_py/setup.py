@@ -19,7 +19,7 @@ setup(
     maintainer_email='anis.koubaa@gmail.com',
     description='Course 2, module 7: reactive obstacle avoidance on TurtleBot3.',
     license='CC-BY-NC-SA-4.0',
-    tests_require=['pytest'],
+    extras_require={'test': ['pytest']},
     entry_points={
         'console_scripts': [
             'obstacle_avoider = reactive_nav_py.obstacle_avoider:main',

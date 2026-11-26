@@ -2,10 +2,10 @@
 
 | Executable | What it shows | Lesson |
 |---|---|---|
-| `hello_world` | a C++ executable built by colcon | 6d |
-| `talker` / `listener` | the same topic and type as the Python pair (`topic`, `std_msgs/String`, 2 Hz) | 8d–8e |
-| `add_two_ints_server` / `add_two_ints_client X Y` | the AddTwoInts service in C++ | 9g |
-| `iot_subscriber` | a C++ node reading the custom `IoTSensor` message | 8g–8h |
+| `hello_world` | a C++ executable built by colcon | 5d |
+| `talker` / `listener` | the same topic and type as the Python pair (`topic`, `std_msgs/String`, 2 Hz) | 7d–7e |
+| `add_two_ints_server` / `add_two_ints_client X Y` | the AddTwoInts service in C++ | 8g |
+| `iot_subscriber` | a C++ node reading the custom `IoTSensor` message | 7g–7h |
 
 Every C++ node talks to its Python twin: the topic name and the message type are all that
 must match. **Verified on Jazzy (2026-11-03):** C++ talker → Python listener, Python talker →

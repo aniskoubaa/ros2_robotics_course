@@ -1,5 +1,5 @@
 # ros2_robotics_course — ros2_basics_py/add_two_ints_loop_client.py
-# A client that checks the future in its own loop (lesson 9e):
+# A client that checks the future in its own loop (lesson 8e):
 #   ros2 run ros2_basics_py add_two_ints_loop_client 3 6
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #
@@ -54,6 +54,10 @@ def main(args=None):
         client.destroy_node()
     except (KeyboardInterrupt, ExternalShutdownException):
         pass  # Ctrl+C while waiting: stop without a traceback
+    except Exception:
+        if rclpy.ok():
+            raise  # a real error: show it
+        # ROS was shut down (for example by SIGTERM) while waiting: stop quietly
     rclpy.try_shutdown()
 
 

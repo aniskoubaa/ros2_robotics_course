@@ -1,6 +1,6 @@
 # ros2_robotics_course — ros2_basics_py/launch/param_talker.launch.py
 # Start param_talker with its parameters from config/param_talker.yaml,
-# and a listener to show the result (lessons 7e and 10a).
+# and a listener to show the result (lessons 6e and 9a).
 #   ros2 launch ros2_basics_py param_talker.launch.py
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 import os

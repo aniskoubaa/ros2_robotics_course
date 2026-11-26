@@ -1,5 +1,5 @@
 // ros2_robotics_course — ros2_basics_cpp/src/add_two_ints_client.cpp
-// The C++ AddTwoInts client (lesson 9g):
+// The C++ AddTwoInts client (lesson 8g):
 //   ros2 run ros2_basics_cpp add_two_ints_client 3 6
 // Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #include <chrono>

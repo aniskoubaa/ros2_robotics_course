@@ -16,7 +16,7 @@ setup(
         ('share/ament_index/resource_index/packages',
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
-        # Install all launch files (lesson 10a) and parameter files (lesson 7e).
+        # Install all launch files (lesson 9a) and parameter files (lesson 6e).
         (os.path.join('share', package_name, 'launch'),
             glob(os.path.join('launch', '*launch.[pxy][yma]*'))),
         (os.path.join('share', package_name, 'config'),
@@ -30,7 +30,7 @@ setup(
                 'publisher and subscriber, services and clients, parameters, '
                 'launch files.',
     license='CC-BY-NC-SA-4.0',
-    tests_require=['pytest'],
+    extras_require={'test': ['pytest']},
     entry_points={
         'console_scripts': [
             # executable name = package.module:function

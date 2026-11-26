@@ -1,15 +1,15 @@
-# ros2_basics_py — ROS 2 Foundations in Python (course 1, modules 6–10)
+# ros2_basics_py — ROS 2 Foundations in Python (course 1, modules 5–9)
 
 | Executable | What it shows | Lesson |
 |---|---|---|
-| `hello_world` | the smallest executable of a package | 6d |
-| `talker` / `listener` | publisher with a timer, subscriber with a callback, topic `topic` (`std_msgs/String`, 2 Hz) | 8a–8c |
-| `param_talker` | parameters: `greeting` (read every tick, live change), `period` (read-only, 0.1–5.0 s) | 7e |
-| `iot_publisher` / `iot_subscriber` | custom message `course_interfaces/msg/IoTSensor` on `iot_topic`, 1 Hz | 8f–8h |
-| `add_two_ints_server` | service server `add_two_ints` (`course_interfaces/srv/AddTwoInts`) | 9e |
-| `add_two_ints_client A B` | client with `call_async` + `spin_until_future_complete` | 9e–9f |
-| `add_two_ints_loop_client A B` | client that checks `future.done()` in its own loop | 9e |
-| `rectangle_server` / `rectangle_client W L` | do-it-yourself service `rectangle_area`; a negative side returns `-1.0` | 9g |
+| `hello_world` | the smallest executable of a package | 5d |
+| `talker` / `listener` | publisher with a timer, subscriber with a callback, topic `topic` (`std_msgs/String`, 2 Hz) | 7a–7c |
+| `param_talker` | parameters: `greeting` (read every tick, live change), `period` (read-only, 0.1–5.0 s) | 6e |
+| `iot_publisher` / `iot_subscriber` | custom message `course_interfaces/msg/IoTSensor` on `iot_topic`, 1 Hz | 7f–7h |
+| `add_two_ints_server` | service server `add_two_ints` (`course_interfaces/srv/AddTwoInts`) | 8e |
+| `add_two_ints_client A B` | client with `call_async` + `spin_until_future_complete` | 8e–8f |
+| `add_two_ints_loop_client A B` | client that checks `future.done()` in its own loop | 8e |
+| `rectangle_server` / `rectangle_client W L` | do-it-yourself service `rectangle_area`; a negative side returns `-1.0` | 8g |
 
 Launch files: `talker_listener.launch.{py,xml,yaml}`, `param_talker.launch.py`
 (loads `config/param_talker.yaml`), `system.launch.py` (turtlesim `sim` with

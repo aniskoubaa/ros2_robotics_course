@@ -1,10 +1,10 @@
 # ros2_robotics_course — ros2_basics_py/iot_publisher.py
-# Publishes one IoTSensor reading per second on 'iot_topic' (lesson 8h).
+# Publishes one IoTSensor reading per second on 'iot_topic' (lesson 7h).
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #
 # Two fixes against the original slide code:
 #  - position.x was set twice; the second line is position.z (the MISTAKE
-#    frame of lesson 8h);
+#    frame of lesson 7h);
 #  - random.randrange(10.0, 15.0, 1.0) raises TypeError on Python 3.12;
 #    the integer form randrange(10, 15) draws the same numbers.
 import random

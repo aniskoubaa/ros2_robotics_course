@@ -1,5 +1,5 @@
 # ros2_robotics_course — ros2_basics_py/listener.py
-# The listener (lesson 8b): prints every String received on the topic 'topic'.
+# The listener (lesson 7b): prints every String received on the topic 'topic'.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 import rclpy
 from rclpy.executors import ExternalShutdownException

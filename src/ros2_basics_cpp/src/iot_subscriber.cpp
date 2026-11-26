@@ -1,5 +1,5 @@
 // ros2_robotics_course — ros2_basics_cpp/src/iot_subscriber.cpp
-// A C++ subscriber for the custom IoTSensor message (lesson 8g-8h):
+// A C++ subscriber for the custom IoTSensor message (lesson 7g-7h):
 // a C++ node reads what the Python iot_publisher sends.
 // Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #include <functional>

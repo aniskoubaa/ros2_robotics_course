@@ -1,5 +1,5 @@
 # ros2_robotics_course — ros2_basics_py/rectangle_client.py
-# The RectangleArea client (lesson 9g, do it yourself):
+# The RectangleArea client (lesson 8g, do it yourself):
 #   ros2 run ros2_basics_py rectangle_client 3 4
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 import sys

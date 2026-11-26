@@ -1,5 +1,5 @@
 # ros2_robotics_course — ros2_basics_py/rectangle_server.py
-# The RectangleArea server on 'rectangle_area' (lesson 9g, do it yourself).
+# The RectangleArea server on 'rectangle_area' (lesson 8g, do it yourself).
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #
 # A negative side is not a rectangle: the server logs a warning and returns

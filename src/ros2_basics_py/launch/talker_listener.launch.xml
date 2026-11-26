@@ -1,5 +1,5 @@
 <!-- ros2_robotics_course — ros2_basics_py/launch/talker_listener.launch.xml
-     Lesson 10a, XML format: the same two nodes as talker_listener.launch.py.
+     Lesson 9a, XML format: the same two nodes as talker_listener.launch.py.
        ros2 launch ros2_basics_py talker_listener.launch.xml
      Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0. -->
 <launch>

@@ -1,6 +1,6 @@
 # Course 1 lab: Talking Nodes
 
-**Course:** ROS 2 Foundations · **After:** modules 8, 9 and 10 · **Time:** about 2 hours
+**Course:** ROS 2 Foundations · **After:** modules 7, 8 and 9 · **Time:** about 2 hours
 
 You build a small sensor system: a **sensor node** publishes temperature readings with the
 custom message `IoTSensor`, a **statistics node** listens, counts, raises an alarm when the
@@ -13,11 +13,11 @@ starts both nodes and sets the alarm limit.
 
 | You apply | From lesson |
 |---|---|
-| A publisher with a timer, a custom message | 8a, 8g, 8h |
-| A subscriber and its callback | 8b |
-| A service server and its response | 9c, 9e |
-| A parameter read by a node | 7e |
-| A launch file that sets a parameter | 10a |
+| A publisher with a timer, a custom message | 7a, 7g, 7h |
+| A subscriber and its callback | 7b |
+| A service server and its response | 8c, 8e |
+| A parameter read by a node | 6e |
+| A launch file that sets a parameter | 9a |
 
 ## 0. Before you start
 

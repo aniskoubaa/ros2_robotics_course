@@ -22,7 +22,7 @@ setup(
     maintainer_email='anis.koubaa@gmail.com',
     description='TF2 examples in Python (course 3, module 1)',
     license='CC-BY-NC-SA-4.0',
-    tests_require=['pytest'],
+    extras_require={'test': ['pytest']},
     entry_points={
         'console_scripts': [
             'static_broadcaster = tf2_examples_py.static_broadcaster:main',

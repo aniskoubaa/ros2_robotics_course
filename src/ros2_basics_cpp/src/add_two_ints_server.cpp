@@ -1,5 +1,5 @@
 // ros2_robotics_course — ros2_basics_cpp/src/add_two_ints_server.cpp
-// The C++ AddTwoInts server on "add_two_ints" (lesson 9g).
+// The C++ AddTwoInts server on "add_two_ints" (lesson 8g).
 // Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #include <memory>
 

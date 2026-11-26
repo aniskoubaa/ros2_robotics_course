@@ -1,5 +1,5 @@
 # ros2_robotics_course — ros2_basics_py/add_two_ints_client.py
-# The AddTwoInts client (lessons 9e-9f):
+# The AddTwoInts client (lessons 8e-8f):
 #   ros2 run ros2_basics_py add_two_ints_client 3 6
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #
@@ -47,6 +47,10 @@ def main(args=None):
         minimal_client.destroy_node()
     except (KeyboardInterrupt, ExternalShutdownException):
         pass  # Ctrl+C while waiting for the server: stop without a traceback
+    except Exception:
+        if rclpy.ok():
+            raise  # a real error: show it
+        # ROS was shut down (for example by SIGTERM) while waiting: stop quietly
     rclpy.try_shutdown()
 
 

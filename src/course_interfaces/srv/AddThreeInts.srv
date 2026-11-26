@@ -1,5 +1,5 @@
 # ros2_robotics_course — course_interfaces/srv/AddThreeInts.srv
-# The same idea as AddTwoInts, with three integers (lesson 9c exercise).
+# The same idea as AddTwoInts, with three integers (lesson 8c exercise).
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 
 int64 a

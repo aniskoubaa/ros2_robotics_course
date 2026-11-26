@@ -1,5 +1,5 @@
 // ros2_robotics_course — ros2_basics_cpp/src/talker.cpp
-// The C++ talker (lesson 8d): publishes "Hello, world! <n>" on the topic
+// The C++ talker (lesson 7d): publishes "Hello, world! <n>" on the topic
 // "topic" every 500 ms. Same topic and type as the Python talker.
 // Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #include <chrono>

@@ -24,7 +24,7 @@ setup(
     maintainer_email='anis.koubaa@gmail.com',
     description='Reading robot sensors: odometry, IMU, laser scan, camera colour filter',
     license='CC-BY-NC-SA-4.0',
-    tests_require=['pytest'],
+    extras_require={'test': ['pytest']},
     entry_points={
         'console_scripts': [
             'odom_reader = robot_sensors_py.odom_reader:main',

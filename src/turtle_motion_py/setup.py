@@ -19,7 +19,7 @@ setup(
     maintainer_email='anis.koubaa@gmail.com',
     description='Moving the turtlesim robot and PID control (course 2, modules 1 and 5)',
     license='CC-BY-NC-SA-4.0',
-    tests_require=['pytest'],
+    extras_require={'test': ['pytest']},
     entry_points={
         'console_scripts': [
             'mover = turtle_motion_py.mover:main',

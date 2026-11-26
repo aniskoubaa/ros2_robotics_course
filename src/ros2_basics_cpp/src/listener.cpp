@@ -1,5 +1,5 @@
 // ros2_robotics_course — ros2_basics_cpp/src/listener.cpp
-// The C++ listener (lesson 8d): prints every String received on "topic".
+// The C++ listener (lesson 7d): prints every String received on "topic".
 // It also hears the Python talker: the topic and the type are the same.
 // Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #include <functional>

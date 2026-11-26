@@ -1,5 +1,5 @@
 # ros2_robotics_course — ros2_basics_py/add_two_ints_server.py
-# The AddTwoInts server (lesson 9e): serves 'add_two_ints' and returns a + b.
+# The AddTwoInts server (lesson 8e): serves 'add_two_ints' and returns a + b.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 from course_interfaces.srv import AddTwoInts
 import rclpy

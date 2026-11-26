@@ -1,5 +1,5 @@
 # ros2_robotics_course — ros2_basics_py/launch/system.launch.py
-# Module 10 exercise: one command starts the whole system.
+# Module 9 exercise: one command starts the whole system.
 #   ros2 launch ros2_basics_py system.launch.py
 #   ros2 launch ros2_basics_py system.launch.py background_r:=200
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.

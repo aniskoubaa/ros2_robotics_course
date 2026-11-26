@@ -1,5 +1,5 @@
 # ros2_robotics_course — ros2_basics_py/param_talker.py
-# A talker whose message and rate are parameters (lesson 7e, in code).
+# A talker whose message and rate are parameters (lesson 6e, in code).
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #
 #   ros2 run ros2_basics_py param_talker

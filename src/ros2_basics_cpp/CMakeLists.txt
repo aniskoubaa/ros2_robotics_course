@@ -1,5 +1,5 @@
 # ros2_robotics_course — ros2_basics_cpp/CMakeLists.txt
-# Builds the C++ nodes of course 1 (lessons 8d-8e and 9g).
+# Builds the C++ nodes of course 1 (lessons 7d-7e and 8g).
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 cmake_minimum_required(VERSION 3.8)
 project(ros2_basics_cpp)

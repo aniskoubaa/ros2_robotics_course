@@ -19,7 +19,7 @@ setup(
     maintainer_email='anis.koubaa@gmail.com',
     description='Course 2, module 8: Bug0, Bug1 and Bug2 on TurtleBot3.',
     license='CC-BY-NC-SA-4.0',
-    tests_require=['pytest'],
+    extras_require={'test': ['pytest']},
     entry_points={
         'console_scripts': [
             'bug0 = bug_algorithms_py.bug_node:main_bug0',

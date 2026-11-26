@@ -1,5 +1,5 @@
 # ros2_robotics_course — ros2_basics_py/iot_subscriber.py
-# Prints each field of the IoTSensor messages on 'iot_topic' (lesson 8h).
+# Prints each field of the IoTSensor messages on 'iot_topic' (lesson 7h).
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 from course_interfaces.msg import IoTSensor
 import rclpy

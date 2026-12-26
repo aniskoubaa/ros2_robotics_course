@@ -1,0 +1,43 @@
+# diff_drive_driver_py
+
+Course 2, unit *Build a Robot Driver*: a ROS 2 driver for one motor, then for a differential drive
+robot. No hardware is needed: `sim_board` is a simulated motor board on a virtual serial port.
+
+| Executable / launch | What it does |
+|---|---|
+| `sim_board` | simulated board on `/tmp/motor_board` (`--motors 2` for a robot, `--battery 10` for a weak battery) |
+| `motor_driver` | `/wheel_speed` (`std_msgs/Float64`, rad/s) to the serial port |
+| `diff_drive_driver` | `/cmd_vel` (`TwistStamped`) to two wheels; encoder ticks to `/joint_states`, `/odom` and TF |
+| `launch/robot.launch.py` | the robot driver with `config/robot.yaml` (`sim:=true` starts the simulated board) |
+
+## One motor
+
+```bash
+ros2 run diff_drive_driver_py sim_board
+ros2 run diff_drive_driver_py motor_driver --ros-args -p port:=/tmp/motor_board
+ros2 topic pub -r 10 /wheel_speed std_msgs/msg/Float64 "{data: 10.0}"
+```
+
+The board prints `duty   50 %  wheel  10.0 rad/s`. Stop the last command: after 0.5 s the driver
+sends zero, and the wheel stops.
+
+## A robot with two wheels
+
+```bash
+ros2 launch diff_drive_driver_py robot.launch.py sim:=true
+ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -p stamped:=true
+```
+
+## The protocol (115200 baud, one line of text for each message)
+
+| Direction | Line | Meaning |
+|---|---|---|
+| computer to board | `M 10.00` or `M 9.00 11.00` | speed of each wheel, rad/s |
+| board to computer | `E 5230 132 -7` | board time in ms, then the ticks of each encoder |
+
+The driver and the board both stop the motors when no command arrives for 0.5 s.
+
+`Permission denied: '/dev/ttyACM0'` with a real board: `sudo usermod -aG dialout $USER`, then log
+out and log in again.
+
+Tested on ROS 2 Jazzy with the simulated board (2026-12-26). Not tested on a real board yet.

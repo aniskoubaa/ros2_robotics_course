@@ -1,0 +1,10 @@
+# ros2_robotics_course — diff_drive_driver_py/config/robot.yaml
+# The numbers of our example robot. Measure your robot, and change them here.
+# Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
+diff_drive_driver:
+  ros__parameters:
+    port: /dev/ttyACM0
+    wheel_radius: 0.05        # m
+    wheel_distance: 0.30      # m, between the two wheels
+    ticks_per_turn: 1320      # 44 ticks per motor turn x gear ratio 30
+    max_wheel_speed: 20.0     # rad/s

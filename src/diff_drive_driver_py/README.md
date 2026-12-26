@@ -21,6 +21,16 @@ ros2 topic pub -r 10 /wheel_speed std_msgs/msg/Float64 "{data: 10.0}"
 The board prints `duty   50 %  wheel  10.0 rad/s`. Stop the last command: after 0.5 s the driver
 sends zero, and the wheel stops.
 
+## The program on the microcontroller
+
+`firmware/motor_board/motor_board.ino` is the program for an Arduino Uno and one motor. Open it in
+the Arduino IDE, and upload it (stop the ROS driver first). Pins: 5 PWM, 4 direction, 2 and 3
+encoder A and B.
+
+Test it without ROS: Serial Monitor, 115200 baud, line ending *New Line*. Type `M 10.00` one time:
+the motor turns for about half a second, and the ticks go up. If the ticks go down, exchange the
+encoder wires A and B.
+
 ## A robot with two wheels
 
 ```bash
@@ -40,4 +50,5 @@ The driver and the board both stop the motors when no command arrives for 0.5 s.
 `Permission denied: '/dev/ttyACM0'` with a real board: `sudo usermod -aG dialout $USER`, then log
 out and log in again.
 
-Tested on ROS 2 Jazzy with the simulated board (2026-12-26). Not tested on a real board yet.
+Tested on ROS 2 Jazzy with the simulated board (2026-12-26). The firmware was compiled for an Arduino
+Uno, and tested on an emulated Uno with a simulated motor. Not tested on a real board yet.

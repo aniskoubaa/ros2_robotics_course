@@ -8,6 +8,7 @@ measures a live run. The guides are in [labs/](../../labs).
 | `c1_lab1` | `c1_lab1_sensor.py`, `c1_lab1_stats.py` | `c1_lab1_monitor.py` |
 | `c2_lab1` | `c2_lab1_go_to_goal.py` | `c2_lab1_monitor.py` |
 | `c2_project1` | `c2_project1_square.py` | `c2_project1_monitor.py` |
+| `c2_project2` | the package `my_robot_driver_py` | `c2_project2_monitor.py`, with the simulated board `c2_project2_board.py` |
 | `c2_lab2` | `c2_lab2_avoider.py` | `c2_lab2_monitor.py` |
 | `c2_lab3` | `c2_lab3_bug2.py` | `c2_lab3_monitor.py` |
 | `c3_lab1` | `c3_lab1_frames.py`, `c3_lab1_obstacle_locator.py` | `c3_lab1_monitor.py` |

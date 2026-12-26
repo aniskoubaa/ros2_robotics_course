@@ -68,6 +68,7 @@ ros2 run bug_algorithms_py bug2 --ros-args -p goal_x:=5.0 -p goal_y:=0.0   # ter
 | [`turtle_motion_cpp`](src/turtle_motion_cpp) | C++ | `mover_timed`, `go_to_goal` | 2 · 1 |
 | [`robot_sensors_py`](src/robot_sensors_py) | Python | `odom_reader`, `imu_reader`, `scan_info`, `color_filter` (OpenCV); `camera_world.launch.py` | 2 · 2–4 |
 | [`diff_drive_driver_py`](src/diff_drive_driver_py) | Python | `motor_driver`, `diff_drive_driver`, `sim_board` (a simulated motor board); two Arduino programs | 2 · Build a robot driver |
+| [`my_robot_driver_py`](src/my_robot_driver_py) | Python | `driver`: **you** write it in project `c2_project2` | 2 · Build a robot driver |
 | [`reactive_nav_py`](src/reactive_nav_py) | Python | `obstacle_avoider` (sectors, hysteresis, stops on unknown or stale scans), `fake_scan` | 2 · 7 |
 | [`reactive_nav_cpp`](src/reactive_nav_cpp) | C++ | `obstacle_avoider`, same rules | 2 · 7 |
 | [`bug_algorithms_py`](src/bug_algorithms_py) | Python | `bug0`, `bug1`, `bug2` with RViz markers (m-line, hit and leave points, path) | 2 · 8 |
@@ -91,6 +92,7 @@ Each lab is about 2 hours. You write **small functions** (5–15 lines each, mar
 | `c1_lab1` | Talking nodes: a custom message, a publisher, a subscriber, a service and a launch file | [labs/c1_lab1_talking_nodes.md](labs/c1_lab1_talking_nodes.md) |
 | `c2_lab1` | Go to goal in turtlesim with a P-controller, then a square | [labs/c2_lab1_turtle_go_to_goal.md](labs/c2_lab1_turtle_go_to_goal.md) |
 | `c2_project1` | A small project: your own robot driver drives a square of 1 m | [labs/c2_project1_drive_a_square.md](labs/c2_project1_drive_a_square.md) |
+| `c2_project2` | A larger project: write the complete ROS 2 driver of a new robot, from its data sheet | [labs/c2_project2_robot_driver.md](labs/c2_project2_robot_driver.md) |
 | `c2_lab2` | A TurtleBot3 that avoids obstacles for 5 minutes without a bump | [labs/c2_lab2_reactive_avoidance.md](labs/c2_lab2_reactive_avoidance.md) |
 | `c2_lab3` | Bug2: the m-line, hit and leave points, and an unreachable goal | [labs/c2_lab3_bug2.md](labs/c2_lab3_bug2.md) |
 | `c3_lab1` | TF2 frames of the riotu robot: a broadcaster and a listener | [labs/c3_lab1_tf2_and_urdf.md](labs/c3_lab1_tf2_and_urdf.md) |

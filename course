@@ -24,7 +24,7 @@ usage() {
     ./course stop              stop everything the course started
 
     ./course check c2_lab2     test your lab code WITHOUT the simulator
-                               (labs: c1_lab1 c2_lab1 c2_project1 c2_lab2 c2_lab3 c3_lab1 c3_lab2)
+                               (labs: c1_lab1 c2_lab1 c2_project1 c2_project2 c2_lab2 c2_lab3 c3_lab1 c3_lab2)
     ./course monitor c2_lab2   measure a live run for your report
     ./course run <package> <program> [args]   same as  ros2 run
 
@@ -62,7 +62,7 @@ need_build() {
   fi
 }
 
-LABS="c1_lab1 c2_lab1 c2_project1 c2_lab2 c2_lab3 c3_lab1 c3_lab2"
+LABS="c1_lab1 c2_lab1 c2_project1 c2_project2 c2_lab2 c2_lab3 c3_lab1 c3_lab2"
 need_lab() {
   [[ " $LABS " == *" ${1:-none} "* ]] || { echo "  usage: ./course $cmd <lab>   (labs: $LABS)"; exit 1; }
 }
@@ -127,7 +127,7 @@ case "$cmd" in
     clean_env
     cd "$COURSE_WS" && colcon build --symlink-install --base-paths src/ros2_robotics_course ;;
   stop)
-    pkill -INT -f '[r]os2 launch (course_worlds|nav2_goals_py|robot_sensors_py|riotu_description|behavior_trees|path_planning_py|diff_drive_driver_py)'; sleep 2
+    pkill -INT -f '[r]os2 launch (course_worlds|nav2_goals_py|robot_sensors_py|riotu_description|behavior_trees|path_planning_py|diff_drive_driver_py|my_robot_driver_py)'; sleep 2
     pkill -f '[g]z sim'; pkill -f '[p]arameter_bridge'; pkill -f '[r]obot_state_publisher'
     pkill -f '[t]eleop_keyboard'; pkill -f '[t]urtlesim_node'; pkill -f '[r]viz2'
     pkill -f "[i]nstall/(course_labs|reactive_nav_py|reactive_nav_cpp|bug_algorithms_py|nav2_goals_py)/lib/"
@@ -140,11 +140,12 @@ case "$cmd" in
     [ -n "$id" ] || { echo "  usage: ./course submit $lab <your ID>"; exit 1; }
     out="$HOME/${lab}_${id}.zip"
     cd "$COURSE_DIR" || exit 1
-    files=$(ls src/course_labs/course_labs/${lab}_*.py 2>/dev/null | grep -v _monitor)
+    files=$(ls src/course_labs/course_labs/${lab}_*.py 2>/dev/null | grep -vE '_(monitor|board)\.py')
+    [ "$lab" = c2_project2 ] && files="$files src/my_robot_driver_py"
     [ -d "labs/$lab" ] && files="$files labs/$lab"
     [ -f "labs/launch/$lab.launch.py" ] && files="$files labs/launch/$lab.launch.py"
     rm -f "$out"
-    zip -qr "$out" $files "labs/submission/$lab" && echo "  wrote $out -- check that your REPORT.md is filled in."
+    zip -qr "$out" $files "labs/submission/$lab" -x "*__pycache__*" && echo "  wrote $out -- check that your REPORT.md is filled in."
     ;;
   help|-h|--help) usage ;;
   *) echo "  unknown command: $cmd"; usage; exit 1 ;;

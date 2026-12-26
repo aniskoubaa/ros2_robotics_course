@@ -1,0 +1,87 @@
+# ros2_robotics_course — my_robot_driver_py/rviz/robot.rviz: top view of the driver robot and its /odom path.
+# Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
+Panels: []
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Value: true
+      Alpha: 0.6
+      Cell Size: 0.5
+      Color: 160; 160; 164
+      Plane: XY
+      Plane Cell Count: 10
+      Reference Frame: odom
+      Line Style:
+        Line Width: 0.03
+        Value: Lines
+    - Class: rviz_default_plugins/Odometry
+      Name: Path of the robot (odom)
+      Enabled: true
+      Value: true
+      Keep: 1000
+      Position Tolerance: 0.02
+      Angle Tolerance: 0.1
+      Covariance:
+        Value: false
+      Shape:
+        Value: Arrow
+        Alpha: 1
+        Color: 230; 120; 20
+        Shaft Length: 0.03
+        Shaft Radius: 0.006
+        Head Length: 0.015
+        Head Radius: 0.012
+      Topic:
+        Value: /odom
+        Depth: 10
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/RobotModel
+      Name: Robot
+      Enabled: true
+      Value: true
+      Alpha: 1
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+        Depth: 5
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+      Visual Enabled: true
+      Collision Enabled: false
+    - Class: rviz_default_plugins/Axes
+      Name: Start (odom)
+      Enabled: true
+      Value: true
+      Length: 0.2
+      Radius: 0.008
+      Reference Frame: odom
+  Enabled: true
+  Global Options:
+    Background Color: 245; 247; 250
+    Fixed Frame: odom
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Measure
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Current View
+      Angle: 0
+      Scale: 330
+      Target Frame: <Fixed Frame>
+      Value: TopDownOrtho (rviz_default_plugins)
+      X: 0.5
+      Y: 0.5
+    Saved: ~
+Window Geometry:
+  Height: 760
+  Width: 780

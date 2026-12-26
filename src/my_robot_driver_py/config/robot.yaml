@@ -1,0 +1,11 @@
+# ros2_robotics_course — my_robot_driver_py/config/robot.yaml
+# The numbers of the robot, from its data sheet.
+# Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
+robot_driver:
+  ros__parameters:
+    port: /tmp/robot_board
+    # TODO 8: write the four numbers, in the units of the comments
+    wheel_radius: 0.0         # m
+    wheel_distance: 0.0       # m, between the two wheels
+    ticks_per_turn: 0         # ticks for one turn of the WHEEL
+    max_wheel_speed: 0.0      # rad/s

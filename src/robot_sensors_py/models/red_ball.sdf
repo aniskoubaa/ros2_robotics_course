@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<!-- ros2_robotics_course — robot_sensors_py/models/red_ball.sdf: a static red ball for the colour filter (lesson 4c) -->
+<!-- ros2_robotics_course — robot_sensors_py/models/red_ball.sdf: a static red ball for the color filter (lesson 4c) -->
 <sdf version="1.8">
   <model name="red_ball">
     <static>true</static>

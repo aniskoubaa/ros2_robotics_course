@@ -1,5 +1,5 @@
 # ros2_robotics_course — robot_sensors_py/color_filter.py
-# Lessons 4a-4c: cv_bridge + OpenCV. Find a coloured object in the robot camera image.
+# Lessons 4a-4c: cv_bridge + OpenCV. Find a colored object in the robot camera image.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #
 #   ros2 launch robot_sensors_py camera_world.launch.py
@@ -7,7 +7,7 @@
 #   ros2 run rqt_image_view rqt_image_view /color_filter/image
 #
 # Topics:  in  /camera/image_raw          (sensor_msgs/Image, from the robot)
-#          out /color_filter/mask         (mono8: white = the colour)
+#          out /color_filter/mask         (mono8: white = the color)
 #          out /color_filter/image        (bgr8: the camera image with the circle drawn)
 import cv2
 import rclpy
@@ -33,10 +33,10 @@ class ColorFilter(Node):
         self.get_logger().info(f'Looking for {self.color} objects in /camera/image_raw')
 
     def image_callback(self, msg):
-        # 1. ROS image -> OpenCV image (a numpy array, colours in BGR order)
+        # 1. ROS image -> OpenCV image (a numpy array, colors in BGR order)
         frame = self.bridge.imgmsg_to_cv2(msg, desired_encoding='bgr8')
 
-        # 2. colour filter in HSV, then the largest contour
+        # 2. color filter in HSV, then the largest contour
         mask = color_mask(frame, self.color)
         blob = largest_blob(mask)
 

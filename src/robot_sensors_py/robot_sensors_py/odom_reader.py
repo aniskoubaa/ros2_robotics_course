@@ -1,5 +1,5 @@
 # ros2_robotics_course — robot_sensors_py/odom_reader.py
-# Lesson 2a/2c: read /odom from the TurtleBot3 and print x, y and the heading (yaw).
+# Lesson 2a/2d: read /odom from the TurtleBot3 and print x, y and the heading (yaw).
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #
 #   ros2 launch turtlebot3_gazebo turtlebot3_world.launch.py
@@ -31,7 +31,8 @@ class OdomReader(Node):
         v = msg.twist.twist.linear.x
         w = msg.twist.twist.angular.z
         self.get_logger().info(
-            f'x={x:6.2f} m  y={y:6.2f} m  yaw={math.degrees(yaw):7.1f} deg  '
+            f'x={x:6.2f} m  y={y:6.2f} m  '
+            f'yaw={math.degrees(yaw):7.1f} deg  '
             f'v={v:5.2f} m/s  w={w:5.2f} rad/s',
             throttle_duration_sec=1.0)
 

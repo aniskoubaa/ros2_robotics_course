@@ -1,8 +1,8 @@
 # ros2_robotics_course — robot_sensors_py/vision.py
-# Lesson 4c: colour filtering and contours with OpenCV, without ROS.
+# Lesson 4c: color filtering and contours with OpenCV, without ROS.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #
-#   BGR image -> HSV -> inRange mask -> largest contour -> centre (cx, cy)
+#   BGR image -> HSV -> inRange mask -> largest contour -> center (cx, cy)
 import cv2
 import numpy as np
 
@@ -15,7 +15,7 @@ COLOR_RANGES = {
 
 
 def color_mask(frame, color='red'):
-    """Black and white image: white where the pixel has the colour."""
+    """Black and white image: white where the pixel has the color."""
     hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
     mask = None
     for low, high in COLOR_RANGES[color]:
@@ -25,7 +25,7 @@ def color_mask(frame, color='red'):
 
 
 def largest_blob(mask, min_area=50.0):
-    """Centre (cx, cy) and enclosing circle of the biggest white region, or None."""
+    """Center (cx, cy) and enclosing circle of the biggest white region, or None."""
     contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     if not contours:
         return None
@@ -41,9 +41,9 @@ def largest_blob(mask, min_area=50.0):
 
 
 def where_in_image(cx, width):
-    """Say left, centre or right: the first step from a pixel to a robot decision."""
+    """Say left, center or right: the first step from a pixel to a robot decision."""
     if cx < width / 3:
         return 'left'
     if cx > 2 * width / 3:
         return 'right'
-    return 'centre'
+    return 'center'

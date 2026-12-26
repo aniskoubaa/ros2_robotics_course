@@ -44,7 +44,8 @@ def sector_min(ranges, angle_min, angle_increment, range_min, range_max,
                from_deg, to_deg):
     """Closest VALID range in a sector, or None when no beam is valid.
 
-    None means UNKNOWN, not free space: the caller decides (a robot should stop).
+    None means no valid distance: the caller decides. sector_text tells
+    "clear" (only +inf) from "unknown" (only NaN or out-of-limit values).
     """
     beams = sector_beams(ranges, angle_min, angle_increment, from_deg, to_deg)
     valid = [r for r in beams if is_valid_range(r, range_min, range_max)]

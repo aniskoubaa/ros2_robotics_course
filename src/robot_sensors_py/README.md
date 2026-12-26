@@ -1,13 +1,13 @@
 # robot_sensors_py
 
-Course 2, modules 2 to 4: reading the sensors of a TurtleBot3, and a camera colour filter.
+Course 2, modules 2 to 4: reading the sensors of a TurtleBot3, and a camera color filter.
 
 | Executable / launch | Lessons | What it shows |
 |---|---|---|
 | `odom_reader` | 2a, 2c | `/odom`: x, y, yaw (from the quaternion), v and ω, once per second |
 | `imu_reader` | 2b | `/imu`: yaw, turn rate, acceleration (gravity on z) |
 | `scan_info` | 2e, 3a–3e | `/scan` (sensor-data QoS): beam layout, valid beams, closest obstacle front/left/right/back |
-| `color_filter` | 4a–4c | `cv_bridge` + OpenCV: HSV mask, largest contour, centre; publishes `/color_filter/mask` and `/color_filter/image` (`-p color:=red|green|blue`) |
+| `color_filter` | 4a–4c | `cv_bridge` + OpenCV: HSV mask, largest contour, center; publishes `/color_filter/mask` and `/color_filter/image` (`-p color:=red|green|blue`) |
 | `launch/camera_world.launch.py` | 4c | TurtleBot3 **Waffle** (camera) in an empty world facing a red and a green ball (`gui:=false` for no window) |
 
 ```bash
@@ -42,4 +42,4 @@ ros2 run rqt_image_view rqt_image_view /color_filter/image
 | `color_filter` red / green / blue | red ball at pixel (424, 510), r 186 px, "left"; green at (1378, 383), r 177 px, "right"; blue: "no blue object in view" |
 
 Tests: `colcon test --packages-select robot_sensors_py` (quaternion, valid ranges, sectors including
-the wrap-around back sector and clear/unknown, colour mask on synthetic images, flake8).
+the wrap-around back sector and clear/unknown, color mask on synthetic images, flake8).

@@ -32,6 +32,8 @@ RViz, Nav2 ...    <--/odom, TF, /joint_states, /battery_state--  YOUR DRIVER  <-
 
 ## The data sheet of the robot
 
+![The robot without its cover: two mirrored motors, and one motor board (picture generated with AI)](images/c2_project2_robot.png)
+
 | | |
 |---|---|
 | Wheel diameter | 80 mm |

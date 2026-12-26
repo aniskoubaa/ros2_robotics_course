@@ -8,7 +8,7 @@ robot. No hardware is needed: `sim_board` is a simulated motor board on a virtua
 | `sim_board` | simulated board on `/tmp/motor_board` (`--motors 2` for a robot, `--battery 10` for a weak battery, `--pid` to keep the speed) |
 | `motor_driver` | `/wheel_speed` (`std_msgs/Float64`, rad/s) to the serial port |
 | `diff_drive_driver` | `/cmd_vel` (`TwistStamped`) to two wheels; encoder ticks to `/joint_states`, `/odom` and TF |
-| `launch/robot.launch.py` | the robot driver with `config/robot.yaml` (`sim:=true` starts the simulated board) |
+| `launch/robot.launch.py` | the robot driver with `config/robot.yaml` (`sim:=true` starts the simulated board, `rviz:=true` shows the robot and its path) |
 
 ## One motor
 
@@ -54,6 +54,11 @@ Without hardware: `ros2 run diff_drive_driver_py sim_board --battery 10 --pid`
 ros2 launch diff_drive_driver_py robot.launch.py sim:=true
 ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -p stamped:=true
 ```
+
+Add `rviz:=true` to the launch command to see the robot and its path. `urdf/robot.urdf` is only a
+picture for RViz: the driver reads its numbers from `config/robot.yaml`.
+
+**Project:** drive a square of 1 m with this driver, [labs/c2_project1_drive_a_square.md](../../labs/c2_project1_drive_a_square.md).
 
 ## The protocol (115200 baud, one line of text for each message)
 

@@ -4,6 +4,7 @@
 #
 #   ros2 launch diff_drive_driver_py robot.launch.py                 # real board
 #   ros2 launch diff_drive_driver_py robot.launch.py sim:=true       # simulated board
+#   ros2 launch diff_drive_driver_py robot.launch.py sim:=true rviz:=true   # and see the robot
 import os
 
 from ament_index_python.packages import get_package_share_directory
@@ -15,9 +16,12 @@ from launch_ros.actions import Node
 
 
 def generate_launch_description():
-    config = os.path.join(get_package_share_directory('diff_drive_driver_py'),
-                          'config', 'robot.yaml')
+    share = get_package_share_directory('diff_drive_driver_py')
+    config = os.path.join(share, 'config', 'robot.yaml')
+    with open(os.path.join(share, 'urdf', 'robot.urdf')) as f:
+        model = f.read()
     sim = LaunchConfiguration('sim')
+    rviz = IfCondition(LaunchConfiguration('rviz'))
 
     def driver(condition, *more):
         return Node(package='diff_drive_driver_py', executable='diff_drive_driver',
@@ -26,6 +30,8 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument('sim', default_value='false',
                               description='Use a simulated board'),
+        DeclareLaunchArgument('rviz', default_value='false',
+                              description='Show the robot and its path in RViz'),
         ExecuteProcess(cmd=['ros2', 'run', 'diff_drive_driver_py', 'sim_board',
                             '--motors', '2'],
                        output='screen', condition=IfCondition(sim)),
@@ -33,4 +39,8 @@ def generate_launch_description():
         TimerAction(period=2.0, actions=[
             driver(IfCondition(sim), {'port': '/tmp/motor_board'})]),
         driver(UnlessCondition(sim)),
+        Node(package='robot_state_publisher', executable='robot_state_publisher',
+             parameters=[{'robot_description': model}], condition=rviz),
+        Node(package='rviz2', executable='rviz2', condition=rviz,
+             arguments=['-d', os.path.join(share, 'rviz', 'robot.rviz')]),
     ])

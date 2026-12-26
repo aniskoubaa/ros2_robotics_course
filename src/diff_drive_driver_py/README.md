@@ -5,7 +5,7 @@ robot. No hardware is needed: `sim_board` is a simulated motor board on a virtua
 
 | Executable / launch | What it does |
 |---|---|
-| `sim_board` | simulated board on `/tmp/motor_board` (`--motors 2` for a robot, `--battery 10` for a weak battery) |
+| `sim_board` | simulated board on `/tmp/motor_board` (`--motors 2` for a robot, `--battery 10` for a weak battery, `--pid` to keep the speed) |
 | `motor_driver` | `/wheel_speed` (`std_msgs/Float64`, rad/s) to the serial port |
 | `diff_drive_driver` | `/cmd_vel` (`TwistStamped`) to two wheels; encoder ticks to `/joint_states`, `/odom` and TF |
 | `launch/robot.launch.py` | the robot driver with `config/robot.yaml` (`sim:=true` starts the simulated board) |
@@ -30,6 +30,23 @@ encoder A and B.
 Test it without ROS: Serial Monitor, 115200 baud, line ending *New Line*. Type `M 10.00` one time:
 the motor turns for about half a second, and the ticks go up. If the ticks go down, exchange the
 encoder wires A and B.
+
+## Keep the wheel speed
+
+`firmware/motor_board_pid/motor_board_pid.ino` is the same program with a PID controller (KP 0.05,
+KI 0.3, KD 0): the board measures the speed with the ticks, and corrects the duty cycle 50 times
+per second. Measured on an emulated Uno, with a 10 V battery and the command `M 10.00`:
+
+| Program | Duty cycle | Wheel speed |
+|---|---|---|
+| `motor_board.ino` | 50 % | 8.3 rad/s |
+| `motor_board_pid.ino` | 60 % | 10.0 rad/s |
+
+At 100 % there is no more power: the command `M 20.00` gives 16.7 rad/s with 10 V. On a real motor,
+start with these gains and tune them. If the wheel runs at full speed and never slows down, stop
+the power, and exchange the encoder wires A and B.
+
+Without hardware: `ros2 run diff_drive_driver_py sim_board --battery 10 --pid`
 
 ## A robot with two wheels
 

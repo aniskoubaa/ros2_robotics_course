@@ -70,6 +70,7 @@ ros2 run bug_algorithms_py bug2 --ros-args -p goal_x:=5.0 -p goal_y:=0.0   # ter
 | [`diff_drive_driver_py`](src/diff_drive_driver_py) | Python | `motor_driver`, `diff_drive_driver`, `sim_board` (a simulated motor board); two Arduino programs | 2 · Build a robot driver |
 | [`my_robot_driver_py`](src/my_robot_driver_py) | Python | `driver`: **you** write it in project `c2_project2` | 2 · Build a robot driver |
 | [`robot_dynamics_py`](src/robot_dynamics_py) | Python | `run_model` (force, friction, speed, position in small time steps), `robot_sim` (`/cmd_vel` in, `/odom` out) | 2 · Robot dynamics |
+| [`simple_robot`](src/simple_robot) | URDF | hands-on: write a simple robot, see it in RViz (`view.launch.py`), and drive it in Gazebo (`gazebo.launch.py`) | 2 · Robot dynamics |
 | [`reactive_nav_py`](src/reactive_nav_py) | Python | `obstacle_avoider` (sectors, hysteresis, stops on unknown or stale scans), `fake_scan` | 2 · 7 |
 | [`reactive_nav_cpp`](src/reactive_nav_cpp) | C++ | `obstacle_avoider`, same rules | 2 · 7 |
 | [`bug_algorithms_py`](src/bug_algorithms_py) | Python | `bug0`, `bug1`, `bug2` with RViz markers (m-line, hit and leave points, path) | 2 · 8 |

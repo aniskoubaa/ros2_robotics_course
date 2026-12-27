@@ -16,6 +16,8 @@ from the center. The friction is 10 N for each m/s, so the top speed is 1 m/s.
 `launch/gazebo_robot.launch.py` starts the same robot in Gazebo. Its numbers are in
 `urdf/dynamics_robot.urdf.xacro`.
 
+`launch/show_robot.launch.py` shows it in RViz, with its links and frames.
+
 ## Run the model
 
 ```bash

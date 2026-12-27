@@ -1,15 +1,7 @@
 # ros2_robotics_course — simple_robot/config/view.rviz
 # RViz layout to look at a robot model: grid, robot, frames (view.launch.py).
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
-Panels:
-  - Class: rviz_common/Displays
-    Name: Displays
-    Help Height: 0
-    Splitter Ratio: 0.5
-    Tree Height: 400
-  - Class: rviz_common/Views
-    Name: Views
-    Splitter Ratio: 0.5
+Panels: []
 Visualization Manager:
   Class: ""
   Displays:
@@ -60,7 +52,7 @@ Visualization Manager:
     Current:
       Class: rviz_default_plugins/Orbit
       Name: Current View
-      Distance: 0.95
+      Distance: 0.85
       Focal Point:
         X: 0.08
         Y: 0
@@ -71,11 +63,5 @@ Visualization Manager:
       Value: Orbit (rviz)
     Saved: ~
 Window Geometry:
-  Displays:
-    collapsed: false
-  Views:
-    collapsed: true
-  Height: 900
-  Width: 1400
-  Hide Left Dock: true
-  Hide Right Dock: true
+  Height: 760
+  Width: 1000

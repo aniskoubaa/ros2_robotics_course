@@ -28,6 +28,7 @@ setup(
     entry_points={
         'console_scripts': [
             'run_model = robot_dynamics_py.run_model:main',
+            'open_loop = robot_dynamics_py.open_loop:main',
             'robot_sim = robot_dynamics_py.robot_sim:main',
         ],
     },

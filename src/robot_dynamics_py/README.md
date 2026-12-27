@@ -8,6 +8,7 @@ that moves it.
 | `straight_robot.py` | the model of a robot that drives straight: force, friction, acceleration, speed, position |
 | `diff_drive_robot.py` | the same model with two wheels, so the robot can also turn |
 | `run_model` | runs the straight model with a constant force, and prints a table |
+| `open_loop` | computes the force from the model, and sends it to a robot with another mass or friction |
 | `robot_sim` | the node: `/cmd_vel` (`TwistStamped`) in; `/odom` and the transform `odom` to `base_link` out |
 
 The robot has a mass of 20 kg and an inertia of 1.2 kg m². Each wheel pushes with 5 N at most, 0.24 m
@@ -25,6 +26,16 @@ ros2 run robot_dynamics_py run_model
 ros2 run robot_dynamics_py run_model --mass 40        # a loaded robot
 ros2 run robot_dynamics_py run_model --dt 5 --seconds 20 --every 5    # a too large time step
 ```
+
+## Compute the force from the model
+
+```bash
+ros2 run robot_dynamics_py open_loop                       # the robot follows the plan
+ros2 run robot_dynamics_py open_loop --real-mass 40        # a load: the robot is late
+ros2 run robot_dynamics_py open_loop --real-friction 20    # a soft carpet: too slow, forever
+```
+
+The force never looks at the real speed, so it cannot correct the difference. For this, we need feedback.
 
 ## Run the node
 

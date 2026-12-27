@@ -13,6 +13,9 @@ that moves it.
 The robot has a mass of 20 kg and an inertia of 1.2 kg m². Each wheel pushes with 5 N at most, 0.24 m
 from the center. The friction is 10 N for each m/s, so the top speed is 1 m/s.
 
+`launch/gazebo_robot.launch.py` starts the same robot in Gazebo. Its numbers are in
+`urdf/dynamics_robot.urdf.xacro`.
+
 ## Run the model
 
 ```bash
@@ -31,5 +34,25 @@ ros2 topic echo /odom --field twist.twist.linear.x
 
 Parameters: `mass`, `inertia`, `friction`, `max_wheel_force`. For example `--ros-args -p mass:=40.0`.
 
-The model is simple: the friction only grows with the speed, the wheels never slip, and the motors
+## The same robot in Gazebo
+
+```bash
+ros2 launch robot_dynamics_py gazebo_robot.launch.py
+ros2 launch robot_dynamics_py gazebo_robot.launch.py mass:=40.0 gui:=false
+ros2 topic pub -r 10 /cmd_vel geometry_msgs/msg/TwistStamped "{twist: {linear: {x: 0.5}}}"
+```
+
+Arguments: `mass`, `inertia`, `effort`, `gui`. Measured on ROS 2 Jazzy:
+
+| Test | `robot_sim` | Gazebo |
+|---|---|---|
+| 20 kg, command 0.5 m/s, speed after 1 s | 0.40 m/s | 0.40 m/s |
+| 40 kg, command 0.5 m/s, speed after 1 s | 0.22 m/s | 0.22 m/s |
+| command 1 rad/s, turning speed after 0.5 s | 0.89 rad/s | 0.83 rad/s |
+
+With `inertia:=12.0` Gazebo refuses the robot (`invalid inertia`), because no real body can have it:
+`izz` cannot be larger than `ixx + iyy`. With `inertia:=0.12` there is no error, but the robot turns
+too quickly. The warning of `kdl_parser` about the root link is not a problem here.
+
+The Python model is simple: the friction only grows with the speed, the wheels never slip, and the motors
 answer immediately.

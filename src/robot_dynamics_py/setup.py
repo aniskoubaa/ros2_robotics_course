@@ -1,6 +1,8 @@
 # ros2_robotics_course — robot_dynamics_py/setup.py
 # Build and install rules of the robot dynamics package.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
+from glob import glob
+
 from setuptools import setup
 
 package_name = 'robot_dynamics_py'
@@ -12,6 +14,9 @@ setup(
     data_files=[
         ('share/ament_index/resource_index/packages', ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
+        ('share/' + package_name + '/launch', glob('launch/*.launch.py')),
+        ('share/' + package_name + '/urdf', glob('urdf/*.xacro')),
+        ('share/' + package_name + '/worlds', glob('worlds/*.sdf')),
     ],
     install_requires=['setuptools'],
     zip_safe=True,

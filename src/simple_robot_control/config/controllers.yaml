@@ -1,0 +1,21 @@
+# ros2_robotics_course: simple_robot_control/config/controllers.yaml
+# The same file for the mock hardware, for Gazebo, and for a real robot.
+# Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
+controller_manager:
+  ros__parameters:
+    update_rate: 100                       # read, update, write: 100 times per second
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    diff_drive_controller:
+      type: diff_drive_controller/DiffDriveController
+
+diff_drive_controller:
+  ros__parameters:
+    left_wheel_names: ["wheel_left_joint"]
+    right_wheel_names: ["wheel_right_joint"]
+    wheel_radius: 0.05                     # m, as in the URDF
+    wheel_separation: 0.36                 # m, as in the URDF
+    base_frame_id: base_link
+    odom_frame_id: odom
+    cmd_vel_timeout: 0.5                   # s without a command: the robot stops

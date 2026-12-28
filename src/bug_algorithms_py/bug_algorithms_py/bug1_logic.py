@@ -43,7 +43,7 @@ class Bug1:
         self.state = GO_TO_GOAL
         self.hit = None           # H
         self.armed = False
-        self.lap = 0.0            # metres driven along the wall since H
+        self.lap = 0.0            # meters driven along the wall since H
         self.last = None          # previous position, to add up self.lap
         self.q, self.q_dist, self.q_lap = None, math.inf, 0.0   # Q, |QG|, lap at Q
         self.wall_on_left = False
@@ -97,7 +97,7 @@ class Bug1:
             from_h = math.dist(pose[:2], self.hit)
             self.armed = self.armed or from_h > LOOP_ARM
             if self.armed and from_h < POINT_TOL:   # one lap done
-                if self.q_lap > self.lap / 2.0:     # Q is nearer going on
+                if self.q_lap <= self.lap / 2.0:    # Q is nearer going on
                     self.state = GO_TO_Q
                     return 0.0, 0.0, f'LAP: {self.lap:.1f} m, Q = {xy(self.q)}, going on'
                 self.state = TURN_AROUND            # Q is nearer going back

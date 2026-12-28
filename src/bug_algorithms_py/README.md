@@ -28,17 +28,18 @@ robot.
 ## Measured in Gazebo (the cup of lesson 8a)
 
 Measured on ROS 2 Jazzy + Gazebo Harmonic (headless, real time), world `bug_arena`, one run
-each, by the monitor `course_labs c2_lab3_monitor` (ground truth: where Gazebo says the robot
+each (Bug0 and Bug2: 2026-11-03; Bug1 re-run 2026-12-15 after the fix that makes it go back to Q
+the shorter way), by the monitor `course_labs c2_lab3_monitor` (ground truth: where Gazebo says the robot
 really is). Clearance = the smallest laser reading of the run (from the laser at the robot
-centre; the Burger's body ends about 0.10 m from it).
+center; the Burger's body ends about 0.10 m from it).
 
 | Algorithm | Goal | Result | Time | True path | Clearance | Events (from the node's log) |
 |---|---|---|---|---|---|---|
 | Bug0 | (5, 0) behind the cup | **never reached** (stopped after 240 s, 4.0 m from G) | — | 23.3 m in 240 s | 0.267 m | H (2.58, 0.00) at 18 s, L (0.97, 0.54) at the opening at 42 s, H again at 59 s, … one loop every ~40 s |
-| Bug1 | (5, 0) | reached | 295 s | 31.5 m | 0.131 m | H (2.61, 0.00), lap of 18.3 m, Q (3.95, −0.30), going on, L = Q at 283 s |
+| Bug1 | (5, 0) | reached | 291 s | 30.7 m | 0.131 m | H (2.58, 0.00) at 20 s, lap of 18.2 m at 193 s, Q (3.94, −0.23), going back (turned round), L = Q (3.84, −0.40) at 280 s |
 | Bug2 | (5, 0) | reached | 119 s | 12.8 m | 0.196 m | H (2.58, 0.00) at 18 s, L (3.86, 0.06) at 106 s |
 | Bug2 | (0, 3.2) in the closed room | **UNREACHABLE** after 101 s | — | 10.5 m (in 6 min, stopped at H) | 0.260 m | H (−0.02, 2.20), back at H, no leave point |
-| Bug1 | (0, 3.2) in the closed room | **UNREACHABLE** | — | 16.3 m (in 8 min) | 0.252 m | lap 8.2 m, Q (−0.92, 3.35), going back (turned round), L = Q, blocked again at Q |
+| Bug1 | (0, 3.2) in the closed room | **UNREACHABLE** after 125 s | — | 12.7 m (in 8 min, stopped at Q) | 0.269 m | H (−0.02, 2.20) at 21 s, lap 8.2 m at 102 s, Q (−0.87, 3.31), going on, L = Q at 123 s, blocked again at Q |
 
 No bumps (told to drive but not moving) in any run.
 

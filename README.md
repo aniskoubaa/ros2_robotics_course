@@ -76,6 +76,7 @@ ros2 run bug_algorithms_py bug2 --ros-args -p goal_x:=5.0 -p goal_y:=0.0   # ter
 | [`simple_avoider`](src/simple_avoider) | Python | live coding: a short obstacle avoider from three small functions, `nearest`, `decide` and `move` (`avoider`) | 2 · 7 |
 | [`simple_bug0`](src/simple_bug0) | Python | live coding: Bug0 from two measurements, two behaviors and one switch (`bug0`); it reaches the goal in `box_arena` and loops in `bug_arena` | 2 · 8 |
 | [`simple_bug1`](src/simple_bug1) | Python | live coding: `simple_bug0` plus the memory of one lap (`bug1`); it reaches the goal behind the cup in `bug_arena`, and says `NO WAY` for the closed room | 2 · 8 |
+| [`simple_bug2`](src/simple_bug2) | Python | live coding: `simple_bug0` plus the line to the goal and one hit point (`bug2`); it reaches the goal behind the cup in `bug_arena` without a full lap, and says `NO WAY` for the closed room | 2 · 8 |
 | [`reactive_nav_cpp`](src/reactive_nav_cpp) | C++ | `obstacle_avoider`, same rules | 2 · 7 |
 | [`bug_algorithms_py`](src/bug_algorithms_py) | Python | `bug0`, `bug1`, `bug2` with RViz markers (m-line, hit and leave points, path) | 2 · 8 |
 | [`course_worlds`](src/course_worlds) | worlds | `avoid_world.launch.py`, `bug_world.launch.py` (Gazebo arenas with TurtleBot3) | 2 · 6–8 |

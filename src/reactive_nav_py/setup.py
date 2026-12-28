@@ -24,6 +24,7 @@ setup(
         'console_scripts': [
             'obstacle_avoider = reactive_nav_py.obstacle_avoider:main',
             'fake_scan = reactive_nav_py.fake_scan:main',
+            'scan_decision = reactive_nav_py.scan_decision:main',
         ],
     },
 )

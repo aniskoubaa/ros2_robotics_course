@@ -68,6 +68,7 @@ ros2 run bug_algorithms_py bug2 --ros-args -p goal_x:=5.0 -p goal_y:=0.0   # ter
 | [`turtle_motion_cpp`](src/turtle_motion_cpp) | C++ | `mover_timed`, `go_to_goal` | 2 · 1 |
 | [`simple_turtle`](src/simple_turtle) | Python | live coding: `move` and `rotate` from small functions, then a triangle (`draw`) and cleaning the floor in lanes (`clean`) | 2 · 1 |
 | [`robot_sensors_py`](src/robot_sensors_py) | Python | `odom_reader`, `imu_reader`, `scan_info`, `color_filter` (OpenCV); `camera_world.launch.py` | 2 · 2–4 |
+| [`simple_gyro`](src/simple_gyro) | Python | live coding: the TurtleBot3 turns 90 degrees with its gyroscope, then the error at rest is measured and subtracted (`turn`) | 2 · 2 |
 | [`diff_drive_driver_py`](src/diff_drive_driver_py) | Python | `motor_driver`, `diff_drive_driver`, `sim_board` (a simulated motor board); two Arduino programs | 2 · Build a robot driver |
 | [`my_robot_driver_py`](src/my_robot_driver_py) | Python | `driver`: **you** write it in project `c2_project2` | 2 · Build a robot driver |
 | [`robot_dynamics_py`](src/robot_dynamics_py) | Python | `run_model` (force, friction, speed, position in small time steps), `open_loop` (the force from the model), `closed_loop` (the same force with feedback), `robot_sim` (`/cmd_vel` in, `/odom` out) | 2 · Robot dynamics |

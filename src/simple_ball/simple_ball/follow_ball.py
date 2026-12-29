@@ -13,7 +13,7 @@ def turn_speed(error):
     """Return the turn speed: a large error, a fast turn."""
     if abs(error) < 0.05:
         return 0.0
-    return 1.0 * error
+    return 2.0 * error
 
 
 class FollowBall(FindBall):
@@ -28,7 +28,9 @@ class FollowBall(FindBall):
         speed = 0.0
         if ball:
             draw(frame, ball)
-            speed = turn_speed(error_from_center(ball[0], msg.width))
+            error = error_from_center(ball[0], msg.width)
+            print(f'error {error:.2f}')
+            speed = turn_speed(error)
         self.turn(speed)
         self.show(frame, 'bgr8')
 

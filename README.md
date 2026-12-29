@@ -72,15 +72,16 @@ ros2 run bug_algorithms_py bug2 --ros-args -p goal_x:=5.0 -p goal_y:=0.0   # ter
 | [`simple_kalman`](src/simple_kalman) | Python | live coding: a Kalman filter in one dimension, `predict` and `update` (`filter`), with a car, a tunnel and ice in a small window (`road`) | 2 · 2 |
 | [`simple_nearest`](src/simple_nearest) | Python | live coding: the nearest object with the laser, `nearest_beam`, `beam_angle`, `to_point`, and a red ball in RViz (`nearest`) | 2 · 3 |
 | [`simple_bag`](src/simple_bag) | Python | live coding: record a drive with rosbag, and test a node with the recording (`smallest`) | 2 · 3 |
-| [`simple_model`](src/simple_model) | Python | live coding: a small model of a robot, `acceleration`, `step`, `run`, and the speed curves of a light and a heavy robot (`model`) | 2 · D |
 | [`simple_ball`](src/simple_ball) | Python | live coding: the red ball in the camera image, `red_mask`, `largest_blob`, `draw` (`find`), then the robot turns to the ball (`follow`) | 2 · 4 |
 | [`simple_pid`](src/simple_pid) | Python | live coding: a PID controller that holds a small drone at 10 meters, P, then D, then I (`pid`), and the drone with its altitude curve (`drone`) | 2 · 5 |
 | [`simple_tb3`](src/simple_tb3) | Python | live coding: the first TurtleBot3 node, `send_speed`, `distance_driven`, `drive`: one meter, then stop (`drive`) | 2 · 6 |
 | [`diff_drive_driver_py`](src/diff_drive_driver_py) | Python | `motor_driver`, `diff_drive_driver`, `sim_board` (a simulated motor board); two Arduino programs | 2 · Build a robot driver |
 | [`my_robot_driver_py`](src/my_robot_driver_py) | Python | `driver`: **you** write it in project `c2_project2` | 2 · Build a robot driver |
 | [`robot_dynamics_py`](src/robot_dynamics_py) | Python | `run_model` (force, friction, speed, position in small time steps), `open_loop` (the force from the model), `closed_loop` (the same force with feedback), `robot_sim` (`/cmd_vel` in, `/odom` out) | 2 · Robot dynamics |
+| [`simple_model`](src/simple_model) | Python | live coding: a small model of a robot, `acceleration`, `step`, `run`, and the speed curves of a light and a heavy robot (`model`) | 2 · Robot dynamics |
 | [`simple_robot`](src/simple_robot) | URDF | hands-on: write a simple robot, see it in RViz (`view.launch.py`), and drive it in Gazebo (`gazebo.launch.py`) | 2 · Robot dynamics |
 | [`simple_robot_control`](src/simple_robot_control) | URDF, YAML | the simple robot with ros2_control: mock hardware first, then Gazebo, with the same controllers (`control.launch.py`) | 2 · Build a robot driver |
+| [`simple_control`](src/simple_control) | URDF, YAML | live coding: set up ros2_control with three small files, mock hardware, two controllers (`control.launch.py`) | 2 · Build a robot driver |
 | [`reactive_nav_py`](src/reactive_nav_py) | Python | `scan_decision` (prints drive, turn or stop from the scan), `obstacle_avoider` (sectors, hysteresis, stops on unknown or stale scans), `fake_scan` | 2 · 7 |
 | [`simple_avoider`](src/simple_avoider) | Python | live coding: a short obstacle avoider from three small functions, `nearest`, `decide` and `move` (`avoider`) | 2 · 7 |
 | [`simple_bug0`](src/simple_bug0) | Python | live coding: Bug0 from two measurements, two behaviors and one switch (`bug0`); it reaches the goal in `box_arena` and loops in `bug_arena` | 2 · 8 |

@@ -17,5 +17,8 @@ setup(
     description='Live coding: move and rotate the turtle with small functions that we reuse.',
     license='CC-BY-NC-SA-4.0',
     extras_require={'test': ['pytest']},
-    entry_points={'console_scripts': ['draw = simple_turtle.draw:main']},
+    entry_points={'console_scripts': [
+        'clean = simple_turtle.clean:main',
+        'draw = simple_turtle.draw:main',
+    ]},
 )

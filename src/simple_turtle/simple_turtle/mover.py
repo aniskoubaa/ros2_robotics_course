@@ -50,16 +50,16 @@ class Mover(Node):
         self.stop()
         print(f'moved {moved:.2f} m')
 
-    def rotate(self, degrees):
-        """Turn left, and stop after this angle."""
+    def rotate(self, degrees, speed=0.5):
+        """Turn left, or right with a negative speed."""
         last = self.new_pose().theta
         turned = 0.0
         while turned < degrees:
-            self.send(0.0, 0.5)
+            self.send(0.0, speed)
             theta = self.new_pose().theta
             step = math.degrees(theta - last)
             step = (step + 180) % 360 - 180
-            turned = turned + step
+            turned = turned + abs(step)
             last = theta
         self.stop()
         print(f'turned {turned:.1f} degrees')

@@ -66,7 +66,7 @@ ros2 run bug_algorithms_py bug2 --ros-args -p goal_x:=5.0 -p goal_y:=0.0   # ter
 | [`ros2_basics_cpp`](src/ros2_basics_cpp) | C++ | `hello_world`, `talker`, `listener`, `add_two_ints_server`/`client`, `iot_subscriber` | 1 · 7–8 |
 | [`turtle_motion_py`](src/turtle_motion_py) | Python | `mover`, `mover_timed`, `pose_reader`, `move_rotate`, `go_to_goal`, `spiral`, `grid`, PID: `drone_altitude`, `pid_altitude` | 2 · 1, 5 |
 | [`turtle_motion_cpp`](src/turtle_motion_cpp) | C++ | `mover_timed`, `go_to_goal` | 2 · 1 |
-| [`simple_turtle`](src/simple_turtle) | Python | live coding: `move` and `rotate` from small functions, then a triangle in turtlesim (`draw`) | 2 · 1 |
+| [`simple_turtle`](src/simple_turtle) | Python | live coding: `move` and `rotate` from small functions, then a triangle (`draw`) and cleaning the floor in lanes (`clean`) | 2 · 1 |
 | [`robot_sensors_py`](src/robot_sensors_py) | Python | `odom_reader`, `imu_reader`, `scan_info`, `color_filter` (OpenCV); `camera_world.launch.py` | 2 · 2–4 |
 | [`diff_drive_driver_py`](src/diff_drive_driver_py) | Python | `motor_driver`, `diff_drive_driver`, `sim_board` (a simulated motor board); two Arduino programs | 2 · Build a robot driver |
 | [`my_robot_driver_py`](src/my_robot_driver_py) | Python | `driver`: **you** write it in project `c2_project2` | 2 · Build a robot driver |

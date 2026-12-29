@@ -16,7 +16,7 @@ ros2 launch course_worlds bug_world.launch.py rviz:=true     # also RViz: laser,
 | `avoid_arena` | A 6 m × 6 m room, eight obstacles (boxes, cylinders) and a narrow passage of 0.8 m. The robot starts at (0, 0) facing a cylinder 0.9 m ahead. | *Obstacle Avoidance on TurtleBot3*, *Live Coding: Write an Obstacle Avoider*, Lab `c2_lab2` |
 | `box_arena` | One box between S = (0, 0) and G = (3, 0). | *Live Coding: Write Bug0*, *Write Bug1*, *Write Bug2* |
 | `bug_arena` | The **cup** (open toward the start, walls 0.5 m thick) between S = (0, 0) and G = (5, 0), and a **closed room** (1.2 m × 1.2 m) around (0, 3.2) for the unreachable goal. Floor pads mark S and the two goals. | module *Bug Algorithms*, Lab `c2_lab3` |
-| `spiral_arena` | A **spiral** wall around G = (4.7, 0). Bug1 drives 84.2 m, Bug2 98.2 m: here Bug1 is better. A run takes about 15 minutes. | *Bug1 or Bug2?* |
+| `spiral_arena` | A **spiral** wall around G = (4.7, 0). In the lesson, Bug1 drives 84.2 m and Bug2 98.2 m: here Bug1 is better. (A second run gave 79.4 m and 98.3 m.) A run takes about 15 minutes. | *Bug1 or Bug2?* |
 | `comb_arena` | A wall like a **comb**, with three teeth, before G = (7, 0). Bug2 drives 15.4 m, Bug1 35.2 m. | *Bug1 or Bug2?* |
 
 ![bug arena](../../labs/images/c2_bug_arena.png)

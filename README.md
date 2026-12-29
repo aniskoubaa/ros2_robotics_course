@@ -71,6 +71,7 @@ ros2 run bug_algorithms_py bug2 --ros-args -p goal_x:=5.0 -p goal_y:=0.0   # ter
 | [`simple_gyro`](src/simple_gyro) | Python | live coding: the TurtleBot3 turns 90 degrees with its gyroscope, then the error at rest is measured and subtracted (`turn`) | 2 · 2 |
 | [`simple_kalman`](src/simple_kalman) | Python | live coding: a Kalman filter in one dimension, `predict` and `update` (`filter`), with a car, a tunnel and ice in a small window (`road`) | 2 · 2 |
 | [`simple_nearest`](src/simple_nearest) | Python | live coding: the nearest object with the laser, `nearest_beam`, `beam_angle`, `to_point`, and a red ball in RViz (`nearest`) | 2 · 3 |
+| [`simple_ball`](src/simple_ball) | Python | live coding: the red ball in the camera image, `red_mask`, `largest_blob`, `draw` (`find`), then the robot turns to the ball (`follow`) | 2 · 4 |
 | [`diff_drive_driver_py`](src/diff_drive_driver_py) | Python | `motor_driver`, `diff_drive_driver`, `sim_board` (a simulated motor board); two Arduino programs | 2 · Build a robot driver |
 | [`my_robot_driver_py`](src/my_robot_driver_py) | Python | `driver`: **you** write it in project `c2_project2` | 2 · Build a robot driver |
 | [`robot_dynamics_py`](src/robot_dynamics_py) | Python | `run_model` (force, friction, speed, position in small time steps), `open_loop` (the force from the model), `closed_loop` (the same force with feedback), `robot_sim` (`/cmd_vel` in, `/odom` out) | 2 · Robot dynamics |

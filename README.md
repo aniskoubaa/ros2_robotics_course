@@ -72,6 +72,7 @@ ros2 run bug_algorithms_py bug2 --ros-args -p goal_x:=5.0 -p goal_y:=0.0   # ter
 | [`simple_kalman`](src/simple_kalman) | Python | live coding: a Kalman filter in one dimension, `predict` and `update` (`filter`), with a car, a tunnel and ice in a small window (`road`) | 2 · 2 |
 | [`simple_nearest`](src/simple_nearest) | Python | live coding: the nearest object with the laser, `nearest_beam`, `beam_angle`, `to_point`, and a red ball in RViz (`nearest`) | 2 · 3 |
 | [`simple_bag`](src/simple_bag) | Python | live coding: record a drive with rosbag, and test a node with the recording (`smallest`) | 2 · 3 |
+| [`simple_model`](src/simple_model) | Python | live coding: a small model of a robot, `acceleration`, `step`, `run`, and the speed curves of a light and a heavy robot (`model`) | 2 · D |
 | [`simple_ball`](src/simple_ball) | Python | live coding: the red ball in the camera image, `red_mask`, `largest_blob`, `draw` (`find`), then the robot turns to the ball (`follow`) | 2 · 4 |
 | [`simple_pid`](src/simple_pid) | Python | live coding: a PID controller that holds a small drone at 10 meters, P, then D, then I (`pid`), and the drone with its altitude curve (`drone`) | 2 · 5 |
 | [`simple_tb3`](src/simple_tb3) | Python | live coding: the first TurtleBot3 node, `send_speed`, `distance_driven`, `drive`: one meter, then stop (`drive`) | 2 · 6 |

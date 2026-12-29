@@ -1,5 +1,5 @@
 # ros2_robotics_course — reactive_nav_py/setup.py
-# Course 2, module 7: reactive obstacle avoidance on TurtleBot3.
+# Course 2: reactive obstacle avoidance on TurtleBot3.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 from setuptools import find_packages, setup
 
@@ -17,7 +17,7 @@ setup(
     zip_safe=True,
     maintainer='Anis Koubaa',
     maintainer_email='anis.koubaa@gmail.com',
-    description='Course 2, module 7: reactive obstacle avoidance on TurtleBot3.',
+    description='Course 2: reactive obstacle avoidance on TurtleBot3.',
     license='CC-BY-NC-SA-4.0',
     extras_require={'test': ['pytest']},
     entry_points={

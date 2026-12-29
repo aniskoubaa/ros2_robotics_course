@@ -5,7 +5,7 @@
 """
 Bug1: go round the whole obstacle, then leave at the point closest to G.
 
-Course 2, lesson 8a.
+Course 2, lesson "Bug1: Go Around Once, Then Leave".
 
     GO_TO_GOAL  -> FOLLOW_WALL   aimed at G and front nearest < HIT_DIST   (hit H)
     FOLLOW_WALL                  one full lap, wall on the right. Remember Q,
@@ -18,7 +18,7 @@ Course 2, lesson 8a.
     GO_TO_GOAL  -> UNREACHABLE   a new hit right at Q: G cannot be reached
     any         -> DONE          d < GOAL_TOL
 
-Going back the shorter way gives the bound of lesson 8a: at most 1.5 laps.
+Going back the shorter way gives the bound of the lesson: at most 1.5 laps.
 """
 
 import math

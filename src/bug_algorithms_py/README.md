@@ -1,7 +1,7 @@
-# bug_algorithms_py: Bug0, Bug1 and Bug2 on TurtleBot3 (course 2, module 8)
+# bug_algorithms_py: Bug0, Bug1 and Bug2 on TurtleBot3 (course 2, module "Bug Algorithms")
 
 A TurtleBot3 must reach a goal G with no map. It only knows where G is, where it is (`/odom`),
-and what its laser sees. Lessons 8a–8d explain the three algorithms; this package runs them.
+and what its laser sees. The module "Bug Algorithms" explains the three algorithms; this package runs them.
 
 ```bash
 ros2 launch course_worlds bug_world.launch.py rviz:=true                      # terminal 1
@@ -15,17 +15,17 @@ spawn the robot at the world origin, so it is also the world frame).
 
 | File | What it does |
 |---|---|
-| `bug_common.py` | What the three share: the numbers (HIT_DIST 0.45 m, WALL_DIST 0.35 m, …), `go_to_goal()` (the P-controller of lesson 1f), `follow_wall()` (the obstacle on the right), `dist_to_mline()`, `goal_cone()`. |
+| `bug_common.py` | What the three share: the numbers (HIT_DIST 0.45 m, WALL_DIST 0.35 m, …), `go_to_goal()` (the P-controller of lesson "Go to Goal"), `follow_wall()` (the obstacle on the right), `dist_to_mline()`, `goal_cone()`. |
 | `bug0_logic.py` | **Bug0**: leave the wall when the cone toward G is free for 2 m (or up to G). No memory. |
 | `bug1_logic.py` | **Bug1**: go once round the obstacle, remember Q (the point closest to G), go back to Q the shorter way (turning round and following with the wall on the left when that is shorter), leave there. Blocked again at Q: UNREACHABLE. |
 | `bug2_logic.py` | **Bug2**: leave on the m-line (S–G) at a point closer to G than H by 0.10 m. Back at H with no leave point: UNREACHABLE. |
 | `bug_node.py` | One thin node for the three (`bug0`, `bug1`, `bug2` executables): `/odom` and `/scan` in, `/cmd_vel` out (TwistStamped on Jazzy), watchdogs on both inputs (0.5 s), zero velocity on Ctrl+C. It also publishes `/bug_markers` for RViz: the m-line (blue), G (yellow), every H (red), every L (green) and the path (black). |
 
-The sensing rules are those of the obstacle avoider (`reactive_nav_py`, lesson 7b): a sector
+The sensing rules are those of the obstacle avoider (`reactive_nav_py`, lesson "Obstacle Avoidance on TurtleBot3"): a sector
 with too few valid or no-return beams is UNKNOWN, and an UNKNOWN front or wall side stops the
 robot.
 
-## Measured in Gazebo (the cup of lesson 8a)
+## Measured in Gazebo (the cup)
 
 Measured on ROS 2 Jazzy + Gazebo Harmonic (headless, real time), world `bug_arena`, one run
 each (Bug0 and Bug2: 2026-11-03; Bug1 re-run 2026-12-15 after the fix that makes it go back to Q
@@ -47,7 +47,7 @@ No bumps (told to drive but not moving) in any run.
 
 ![Bug1 and Bug2 with the goal in the closed room](doc/room_runs.png)
 
-**Limits, kept on purpose (lesson 8d):** the smallest clearances (Bug1 0.13 m, Bug2 0.20 m) are
+**Limits, kept on purpose (lesson "Run Bug2 on TurtleBot3"):** the smallest clearances (Bug1 0.13 m, Bug2 0.20 m) are
 where the robot rounds the thin end of a cup arm: the P-controller turns hard toward the wall
 it is losing. It never touched the wall in these runs, but a real robot with a wider body or a
 slower laser needs a larger `WALL_DIST`. The Bugs trust `/odom`: restart the world (or the

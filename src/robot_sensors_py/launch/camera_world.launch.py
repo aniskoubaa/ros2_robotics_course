@@ -1,5 +1,6 @@
 # ros2_robotics_course — robot_sensors_py/launch/camera_world.launch.py
-# Lesson 4c: a TurtleBot3 Waffle (it has a camera) facing a red and a green ball.
+# Lesson "Color Filtering with HSV":
+# A TurtleBot3 Waffle (it has a camera) facing a red and a green ball.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #
 #   ros2 launch robot_sensors_py camera_world.launch.py            # with the Gazebo window

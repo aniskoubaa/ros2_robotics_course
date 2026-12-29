@@ -1,5 +1,5 @@
 # ros2_robotics_course — turtle_motion_py/mover_timed.py
-# Lesson 1b: stopping conditions. Move until a distance is covered, then stop.
+# Lesson "Stopping Conditions": stopping conditions. Move until a distance is covered, then stop.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #
 #   ros2 run turtle_motion_py mover_timed
@@ -29,7 +29,7 @@ class TimedMover(Node):
         self.timer = self.create_timer(0.5, self.timer_callback)
 
     def reset_turtlesim(self):
-        """Call the /reset service: the turtle goes back to the centre."""
+        """Call the /reset service: the turtle goes back to the center."""
         client = self.create_client(Empty, '/reset')
         while not client.wait_for_service(timeout_sec=2.0):
             self.get_logger().info('service /reset not available, waiting again...')

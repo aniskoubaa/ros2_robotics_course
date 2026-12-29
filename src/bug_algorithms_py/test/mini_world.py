@@ -12,6 +12,7 @@ not Gazebo physics.
 """
 
 import math
+import struct
 from types import SimpleNamespace
 
 from bug_algorithms_py.bug0_logic import Bug0
@@ -55,7 +56,9 @@ def clearance(px, py, walls):
 
 
 def scan_at(x, y, yaw, walls):
-    inc = 2.0 * math.pi / N_BEAMS
+    # Same beam step as the TurtleBot3 LDS-01 in Gazebo: 6.28 / 359 rad, stored
+    # as float32 in sensor_msgs/LaserScan (40 front beams, 65 right beams).
+    inc = struct.unpack('f', struct.pack('f', 6.28 / (N_BEAMS - 1)))[0]
     ranges = []
     for i in range(N_BEAMS):
         r = ray(x, y, yaw + i * inc, walls)
@@ -65,7 +68,7 @@ def scan_at(x, y, yaw, walls):
 
 
 def cup():
-    """Return the cup of lesson 8a (open toward S) inside an arena: S = (0, 0), G = (5, 0)."""
+    """Return the walls of the cup, open toward S, inside an arena: S = (0, 0), G = (5, 0)."""
     return (box(-2.0, -3.0, 7.0, 3.0)
             + [((1.0, 1.0), (1.0, 1.5)), ((1.0, 1.5), (3.5, 1.5)),
                ((3.5, 1.5), (3.5, -1.5)), ((3.5, -1.5), (1.0, -1.5)),

@@ -3,8 +3,8 @@
 **Goal:** your program drives the turtlesim robot to any point you give it, and then around a
 square, using only its pose and two proportional (P) controllers.
 
-**Lessons it applies:** 1d (cmd_vel and pose topics), 1e (pose and distance), 1f (go to goal),
-1g (proportional and feedback control), 1h (patterns built from goals).
+**Lessons it applies:** *Motion Types and Topics*, *Robot Pose and Distance*, *Move and Rotate*,
+*Go to Goal*, *P-Control and Feedback*, *Spiral and Grid Motion*.
 
 **You will write:** four small functions (TODO 1–4) in
 `src/course_labs/course_labs/c2_lab1_go_to_goal.py`.

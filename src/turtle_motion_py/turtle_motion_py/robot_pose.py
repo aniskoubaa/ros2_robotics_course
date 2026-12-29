@@ -1,5 +1,6 @@
 # ros2_robotics_course — turtle_motion_py/robot_pose.py
-# Lesson 1e: the robot pose (x, y, theta) and the small math every controller needs.
+# Lesson "Robot Pose and Distance":
+# The robot pose (x, y, theta) and the small math every controller needs.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #
 # No ROS in this file, so it can be tested with plain pytest.
@@ -7,7 +8,7 @@ import math
 
 
 class RobotPose:
-    """Where the robot is (x, y in metres) and where it faces (theta in radians)."""
+    """Where the robot is (x, y in meters) and where it faces (theta in radians)."""
 
     def __init__(self, x=0.0, y=0.0, theta=0.0):
         self.x = x
@@ -54,7 +55,7 @@ def normalize_angle(angle):
 
 
 def go_to_goal_speeds(pose, goal, k_linear=1.0, k_angular=4.0):
-    """Two proportional (P) controllers: lesson 1f.
+    """Two proportional (P) controllers: lesson "Go to Goal".
 
     linear speed  = k_linear  * distance to the goal
     angular speed = k_angular * heading error (wrapped)
@@ -69,5 +70,5 @@ def go_to_goal_speeds(pose, goal, k_linear=1.0, k_angular=4.0):
 
 
 def inside_margins(pose, low=0.5, high=10.5):
-    """True while x AND y are both inside the turtlesim window margins (lesson 1h)."""
+    """True while x AND y are both inside the turtlesim window margins."""
     return (low <= pose.x <= high) and (low <= pose.y <= high)

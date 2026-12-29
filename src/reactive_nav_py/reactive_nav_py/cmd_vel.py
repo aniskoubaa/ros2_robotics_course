@@ -5,7 +5,8 @@
 """
 Publish the velocity type that /cmd_vel really carries.
 
-Course 2, lesson 7b (pattern from EE 414 robot_io.py). bug_algorithms_py
+Course 2, lesson "Obstacle Avoidance on TurtleBot3"
+(pattern from EE 414 robot_io.py). bug_algorithms_py
 imports it too.
 
 On ROS 2 Jazzy the TurtleBot3 Gazebo bridge subscribes to /cmd_vel as

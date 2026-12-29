@@ -1,5 +1,5 @@
 # ros2_robotics_course — robot_sensors_py/depth_reader.py
-# Lesson 2g: read a depth image and print the distance at the center pixel,
+# Lesson "Depth Cameras": read a depth image and print the distance at the center pixel,
 # for both depth encodings (16UC1 millimeters, 32FC1 meters).
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #

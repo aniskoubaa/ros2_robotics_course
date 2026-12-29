@@ -3,7 +3,7 @@
 <package format="3">
   <name>course_worlds</name>
   <version>1.0.0</version>
-  <description>Course 2, modules 7 and 8: Gazebo Harmonic arenas (obstacle avoidance; a cup and a closed room for the Bug algorithms), a launch file that spawns a TurtleBot3 Burger with a ground-truth topic, and RViz and Gazebo layouts.</description>
+  <description>Course 2: Gazebo Harmonic arenas (obstacle avoidance; a cup and a closed room for the Bug algorithms), a launch file that spawns a TurtleBot3 Burger with a ground-truth topic, and RViz and Gazebo layouts.</description>
   <maintainer email="anis.koubaa@gmail.com">Anis Koubaa</maintainer>
   <license>CC-BY-NC-SA-4.0</license>
 

@@ -13,13 +13,13 @@ from reactive_nav_py.scan_sectors import SectorReport
 
 
 def known(nearest):
-    """Return a sector with 41 valid beams whose nearest range is `nearest`."""
+    """Return a sector with 40 valid beams whose nearest range is `nearest`."""
     if nearest == math.inf:
-        return SectorReport(math.inf, 0, 41, 0)
-    return SectorReport(nearest, 41, 0, 0)
+        return SectorReport(math.inf, 0, 40, 0)
+    return SectorReport(nearest, 40, 0, 0)
 
 
-UNKNOWN_SECTOR = SectorReport(math.inf, 0, 0, 41)
+UNKNOWN_SECTOR = SectorReport(math.inf, 0, 0, 40)
 OPEN = known(2.0)
 
 
@@ -70,7 +70,7 @@ def test_unknown_front_stops_and_keeps_state(start_in_turn):
     v, w, reason = a.step(UNKNOWN_SECTOR, OPEN, OPEN)
     assert (v, w) == (0.0, 0.0)
     assert reason.startswith('UNKNOWN: front')
-    assert '41 invalid' in reason
+    assert '40 invalid' in reason
     assert a.state == before
 
 

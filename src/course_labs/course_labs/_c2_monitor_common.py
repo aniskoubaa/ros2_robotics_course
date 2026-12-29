@@ -11,9 +11,9 @@ It only LISTENS (to /scan, /cmd_vel and /ground_truth). It never drives the
 robot. /ground_truth is where Gazebo says the robot REALLY is; a real robot
 has no such topic. It measures:
     time, distance driven (true path length)
-    clearance    = the smallest valid laser reading of the run (metres from
-                   the laser, at the robot centre, to the nearest surface;
-                   the Burger's body ends about 0.10 m from its centre)
+    clearance    = the smallest valid laser reading of the run (meters from
+                   the laser, at the robot center, to the nearest surface;
+                   the Burger's body ends about 0.10 m from its center)
     close calls  = how many times the clearance dropped below 0.20 m
     bumps        = how many times the robot was told to drive (v > 0.05 m/s)
                    but did not really move for 1.5 s: it is pushing a wall

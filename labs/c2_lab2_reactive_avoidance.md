@@ -4,7 +4,7 @@
 without touching anything, using only its laser. It must also stop when the laser gives no
 evidence: a covered or broken laser must never look like open space.
 
-**Lessons it applies:** 7a (reading the laser scan), 7b (obstacle avoidance on TurtleBot3:
+**Lessons it applies:** *Reading the Laser Scan* and *Obstacle Avoidance on TurtleBot3* (
 sectors, valid / no-return / invalid beams, two thresholds, the scan watchdog, the stop on
 Ctrl+C).
 
@@ -23,13 +23,13 @@ Ctrl+C).
 
 - The course repository is built in `~/ros2_ws` (see `docs/setup.md`), and every terminal has
   run `source ~/ros2_ws/install/setup.bash`.
-- You know `ros2 topic echo` (course 1, module 7) and what a `LaserScan` holds (lesson 7a).
+- You know `ros2 topic echo` (course 1, module 7) and what a `LaserScan` holds (lesson *Reading the Laser Scan*).
 
 The arena (`ros2 launch course_worlds avoid_world.launch.py`) is a 6 m × 6 m room with eight
 obstacles, two of them 0.8 m apart (a narrow passage). The robot starts in the middle, facing a
 cylinder 0.9 m ahead.
 
-![the avoidance arena: grey walls, orange boxes, blue cylinders, the purple narrow passage](images/c2_avoid_arena.png)
+![the avoidance arena: gray walls, orange boxes, blue cylinders, the purple narrow passage](images/c2_avoid_arena.png)
 
 ## The program
 

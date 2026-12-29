@@ -12,7 +12,7 @@ Lab c2_lab3: Bug2 on TurtleBot3, around the cup to the goal.
 
 Test your TODOs without the simulator:   ./course check c2_lab3
 
-Bug2 (course 2, lessons 8b and 8c) has two behaviours and one leave rule:
+Bug2 (course 2, module "Bug Algorithms") has two behaviors and one leave rule:
 
     GO_TO_GOAL   turn toward G, drive when roughly aimed        (written for you)
     FOLLOW_WALL  keep the obstacle on the RIGHT at WALL_DIST    <-- TODO 2
@@ -41,7 +41,7 @@ HIT_DIST = 0.45      # m: front closer than this is a hit
 WALL_DIST = 0.35     # m: keep the wall this far, on the right
 WALL_AHEAD = 0.60    # m: while following, turn left when the front is closer
 WALL_LOST = 0.80     # m: right farther than this: the wall is lost
-KP_WALL = 1.5        # rad/s per metre of wall-distance error
+KP_WALL = 1.5        # rad/s per meter of wall-distance error
 MLINE_TOL = 0.08     # m: this close to the m-line is "on it"
 LEAVE_MARGIN = 0.10  # m: a leave point must be this much closer than H
 LOOP_ARM = 0.50      # m: go this far from H before a leave or "back at H" counts
@@ -68,7 +68,7 @@ def wrap(angle):
 def dist_to_mline(start, goal, p):
     """Return the distance from point p to the m-line, the SEGMENT from start to goal.
 
-    TODO 1 (lesson 8c): project p on the line through S and G:
+    TODO 1 (lesson "The Bug2 Node: States"): project p on the line through S and G:
         dx, dy = gx - sx, gy - sy
         t = ((px - sx) * dx + (py - sy) * dy) / (dx * dx + dy * dy)
     keep the projection on the segment: t limited to 0 .. 1,
@@ -81,7 +81,7 @@ def dist_to_mline(start, goal, p):
 def follow_wall(front_nearest, right_nearest):
     """Return (v, omega) that keeps the obstacle on the RIGHT at WALL_DIST.
 
-    TODO 2 (lesson 8c), in this order:
+    TODO 2 (lesson "The Bug2 Node: States"), in this order:
       front_nearest < WALL_AHEAD  -> (0.0, 0.6)    wall ahead: turn left on the spot
       right_nearest > WALL_LOST   -> (0.10, -0.2)  wall lost: arc to the right
       otherwise                   -> (0.12, omega) with the P-controller
@@ -96,7 +96,7 @@ def follow_wall(front_nearest, right_nearest):
 def should_leave(armed, line_dist, d, hit_dist):
     """Return True at a Bug2 leave point.
 
-    TODO 3 (lesson 8b): leave the wall only when ALL three hold:
+    TODO 3 (lesson "Bug2: Follow the Line to the Goal"): leave the wall only when ALL three hold:
       armed                         the robot has gone LOOP_ARM away from H
       line_dist < MLINE_TOL         it is on the m-line
       d < hit_dist - LEAVE_MARGIN   it is closer to G than H was
@@ -110,7 +110,7 @@ def should_leave(armed, line_dist, d, hit_dist):
 def is_back_at_hit(armed, from_hit):
     """Return True when Bug2 must give up: G cannot be reached.
 
-    TODO 4 (lesson 8d): the robot went round the obstacle (armed) and is back
+    TODO 4 (lesson "Run Bug2 on TurtleBot3"): the robot went round the obstacle (armed) and is back
     within POINT_TOL of H without having found a leave point.
     """
     # --- TODO 4: write your code here
@@ -118,7 +118,7 @@ def is_back_at_hit(armed, from_hit):
 
 
 def go_to_goal(pose, goal, d):
-    """P-controller of lesson 1f: turn toward G, drive when roughly aimed."""
+    """P-controller of lesson "Go to Goal": turn toward G, drive when roughly aimed."""
     x, y, yaw = pose
     angle_error = wrap(math.atan2(goal[1] - y, goal[0] - x) - yaw)
     omega = clamp(2.0 * angle_error, W_MAX)

@@ -1,5 +1,5 @@
 # ros2_robotics_course — test/test_camera_math.py
-# Unit tests: pixel bytes, the pinhole model, depth pixels, stereo depth, thermal (2f-2h).
+# Unit tests: pixel bytes, the pinhole model, depth pixels, stereo depth, thermal.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 import math
 import struct

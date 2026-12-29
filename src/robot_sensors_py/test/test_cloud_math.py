@@ -1,5 +1,5 @@
 # ros2_robotics_course — test/test_cloud_math.py
-# Unit tests: time of flight, PointCloud2 sizes, grouping ranges, the closest point (2i).
+# Unit tests: time of flight, PointCloud2 sizes, grouping ranges, the closest point.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 import math
 

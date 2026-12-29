@@ -1,5 +1,6 @@
 # ros2_robotics_course — robot_sensors_py/kalman_1d.py
-# Lesson 2e: a Kalman filter in one dimension, odometry (predict) and GPS (update).
+# Lesson "The Kalman Filter":
+# A Kalman filter in one dimension, odometry (predict) and GPS (update).
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #
 #   ros2 run robot_sensors_py kalman_1d      (no robot needed: a simulated drive)

@@ -16,12 +16,12 @@ from reactive_nav_py.scan_sectors import SectorReport
 
 
 def near(r):
-    """Return a known sector (41 valid beams) whose nearest range is r."""
-    return SectorReport(r, 41, 0, 0)
+    """Return a known sector (40 valid beams) whose nearest range is r."""
+    return SectorReport(r, 40, 0, 0)
 
 
-FREE = SectorReport(math.inf, 0, 41, 0)        # all no-return: nothing in range
-BLIND = SectorReport(math.inf, 0, 0, 41)       # all invalid: UNKNOWN
+FREE = SectorReport(math.inf, 0, 40, 0)        # all no-return: nothing in range
+BLIND = SectorReport(math.inf, 0, 0, 40)       # all invalid: UNKNOWN
 GOAL = (3.0, 0.0)
 
 

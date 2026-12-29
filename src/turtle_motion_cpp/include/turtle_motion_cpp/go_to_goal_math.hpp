@@ -1,5 +1,6 @@
 // ros2_robotics_course — turtle_motion_cpp/go_to_goal_math.hpp
-// Lesson 1c: the two P controllers of go_to_goal, without ROS (so they can be unit tested).
+// Lesson "Turtlesim Motion in C++":
+// The two P controllers of go_to_goal, without ROS (so they can be unit tested).
 // Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #pragma once
 

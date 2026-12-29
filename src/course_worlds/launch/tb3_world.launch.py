@@ -130,7 +130,8 @@ def generate_launch_description():
     tb3 = get_package_share_directory('turtlebot3_gazebo')
     return LaunchDescription([
         DeclareLaunchArgument('world', default_value='bug_arena',
-                              description='bug_arena or avoid_arena'),
+                              description='avoid_arena, box_arena, bug_arena, '
+                                          'spiral_arena or comb_arena'),
         DeclareLaunchArgument('gui', default_value='true',
                               description='Show the Gazebo window.'),
         DeclareLaunchArgument('rviz', default_value='false',

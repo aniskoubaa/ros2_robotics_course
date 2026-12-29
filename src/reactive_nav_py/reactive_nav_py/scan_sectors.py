@@ -5,7 +5,7 @@
 """
 Turn a LaserScan into per-sector evidence a controller can trust.
 
-Course 2, lesson 7b (also used by the Bug2 node of lessons 8c and 8d).
+Course 2, lesson "Obstacle Avoidance on TurtleBot3" (also used by the Bug2 node).
 Pure Python: no ROS import, so every rule here is unit-tested headless.
 
 One range is one of three kinds (REP 117 and sensor_msgs/LaserScan):

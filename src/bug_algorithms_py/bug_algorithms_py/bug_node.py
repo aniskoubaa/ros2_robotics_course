@@ -5,13 +5,13 @@
 """
 Bug0, Bug1 and Bug2 on TurtleBot3: one thin ROS node around the pure logic.
 
-Course 2, lessons 8a to 8d.
+Course 2, module "Bug Algorithms".
 
     ros2 launch course_worlds bug_world.launch.py                      # terminal 1
     ros2 run bug_algorithms_py bug2 --ros-args -p goal_x:=5.0 -p goal_y:=0.0
 
 /odom gives the pose, /scan the sectors (same validity rules as the obstacle
-avoider of lesson 7b), /cmd_vel gets the type the graph reports (TwistStamped
+avoider of reactive_nav_py), /cmd_vel gets the type the graph reports (TwistStamped
 on the Jazzy TurtleBot3). No scan or no odometry for 0.5 s: zero velocity.
 Ctrl+C: zero velocity five times, then exit.
 

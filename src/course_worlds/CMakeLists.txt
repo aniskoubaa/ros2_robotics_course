@@ -1,5 +1,5 @@
 # ros2_robotics_course — course_worlds/CMakeLists.txt
-# Worlds, launch files and RViz/Gazebo layouts of course 2, modules 6 to 8.
+# Worlds, launch files and RViz/Gazebo layouts of course 2, from TurtleBot3 to the Bug algorithms.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 cmake_minimum_required(VERSION 3.8)
 project(course_worlds)

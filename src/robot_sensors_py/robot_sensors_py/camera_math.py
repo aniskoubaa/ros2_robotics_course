@@ -1,5 +1,6 @@
 # ros2_robotics_course — robot_sensors_py/camera_math.py
-# Lessons 2f-2h: the small math of cameras: pixel bytes, the pinhole model,
+# Lessons "RGB, Depth and Thermal Cameras":
+# The small math of cameras: pixel bytes, the pinhole model,
 # depth pixels and stereo depth, thermal pixels.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #

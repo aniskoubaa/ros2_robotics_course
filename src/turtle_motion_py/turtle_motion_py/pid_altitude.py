@@ -1,5 +1,6 @@
 # ros2_robotics_course — turtle_motion_py/pid_altitude.py
-# Lesson 5d: a PID controller node that holds the drone at a target altitude.
+# Module "Feedback and PID Control":
+# A PID controller node that holds the drone at a target altitude.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #
 #   ros2 run turtle_motion_py drone_altitude

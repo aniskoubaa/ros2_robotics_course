@@ -1,5 +1,5 @@
 # ros2_robotics_course — test/test_image_processing.py
-# Unit tests of lessons 4d-4f on synthetic images: filters, depth and thermal processing.
+# Unit tests of "Computer Vision" on synthetic images: filters, depth, thermal processing.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 import math
 

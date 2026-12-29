@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!-- ros2_robotics_course — labs/c2_final_project_wall.sdf
+     World W3 of the final project: one static wall, 0.10 x 0.90 x 0.50 m.
+     With the avoid_arena running, place it where you want:
+       ros2 run ros_gz_sim create -file c2_final_project_wall.sdf -name project_wall -x 2 -y 0 -z 0.25
+     Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0. -->
+<sdf version="1.8">
+  <model name="project_wall">
+    <static>true</static>
+    <link name="link">
+      <collision name="collision">
+        <geometry><box><size>0.10 0.90 0.50</size></box></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><box><size>0.10 0.90 0.50</size></box></geometry>
+        <material>
+          <ambient>0.8 0.3 0.1 1</ambient>
+          <diffuse>0.8 0.3 0.1 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

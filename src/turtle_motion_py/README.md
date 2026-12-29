@@ -1,18 +1,18 @@
 # turtle_motion_py
 
-Course 2, modules 1 and 5: moving the turtlesim robot, and PID control.
+Course 2, modules "Moving the Turtle" and "Feedback and PID Control": moving the turtlesim robot, and PID control.
 
 | Executable | Lesson | What it shows |
 |---|---|---|
-| `mover` | 1a | publish a constant `Twist` twice per second; one zero `Twist` on Ctrl-C |
-| `mover_timed` | 1b | stop after a distance estimated as speed × time (open loop) |
-| `pose_reader` | 1e | subscribe to `/turtle1/pose`, keep a `RobotPose`, print the distance from the start |
-| `move_rotate` | 1f | `move(0.5, 2.0)`, `rotate(90°)`, `move` again |
-| `go_to_goal` | 1f, 1g | two P controllers (`-p x:= -p y:= -p k_linear:= -p k_angular:=`) |
-| `spiral` | 1h | growing forward speed, constant turning speed; stops at the first margin |
-| `grid` | 1h | lawn-mower pattern from `move` and `rotate` (`-p lane:=2.0`) |
-| `drone_altitude` | 5d | a 1-D drone: `/drone/thrust` in, `/drone/altitude` out |
-| `pid_altitude` | 5d | PID node (`-p kp:= -p ki:= -p kd:= -p setpoint:=`) |
+| `mover` | Turtlesim Motion in Python | publish a constant `Twist` twice per second; one zero `Twist` on Ctrl-C |
+| `mover_timed` | Stopping Conditions | stop after a distance estimated as speed × time (open loop) |
+| `pose_reader` | Robot Pose and Distance | subscribe to `/turtle1/pose`, keep a `RobotPose`, print the distance from the start |
+| `move_rotate` | Move and Rotate | `move(0.5, 2.0)`, `rotate(90°)`, `move` again |
+| `go_to_goal` | Go to Goal; P-Control and Feedback | two P controllers (`-p x:= -p y:= -p k_linear:= -p k_angular:=`) |
+| `spiral` | Spiral and Grid Motion | growing forward speed, constant turning speed; stops at the first margin |
+| `grid` | Spiral and Grid Motion | lawn-mower pattern from `move` and `rotate` (`-p lane:=2.0`) |
+| `drone_altitude` | Feedback and PID Control | a 1-D drone: `/drone/thrust` in, `/drone/altitude` out |
+| `pid_altitude` | PID in Python, and How to Tune It | PID node (`-p kp:= -p ki:= -p kd:= -p setpoint:=`) |
 
 ```bash
 ros2 run turtlesim turtlesim_node
@@ -42,4 +42,4 @@ ros2 run turtle_motion_py go_to_goal --ros-args -p x:=9.0 -p y:=9.0
 | `grid -p lane:=2.0` | 143 s, ends at (9.98, 8.93), every turn 90.2–90.7° |
 | PID on the drone (setpoint 10 m), `test/test_pid.py` | P kp=4: settles at 7.55 m (error m·g/kp = 2.45 m), peak 10.73 m; PI kp=4 ki=1: settles at 10.00 m, peak 13.14 m; PID kp=4 ki=1 kd=3: 10.00 m, peak 10.33 m |
 
-Tests: `colcon test --packages-select turtle_motion_py` (pose math, PID behaviour, flake8).
+Tests: `colcon test --packages-select turtle_motion_py` (pose math, PID behavior, flake8).

@@ -5,7 +5,7 @@
 """
 Bug2 as a state machine, with the avoider's sensing rules. Pure Python.
 
-Course 2, lessons 8b to 8d. Adapted from EE 414 simple_bug2.py.
+Course 2, lesson "Bug2: Follow the Line to the Goal". Adapted from EE 414 simple_bug2.py.
 
     GO_TO_GOAL  -> FOLLOW_WALL   aimed at G and front nearest < HIT_DIST   (hit H)
     FOLLOW_WALL -> GO_TO_GOAL    on the m-line and d < |HG| - 0.10   (leave point L)

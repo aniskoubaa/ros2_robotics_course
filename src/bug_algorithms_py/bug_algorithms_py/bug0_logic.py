@@ -5,14 +5,14 @@
 """
 Bug0: leave the wall as soon as the way to the goal is clear. Pure Python.
 
-Course 2, lesson 8a.
+Course 2, lesson "Bug0, and Why It Can Loop".
 
     GO_TO_GOAL  -> FOLLOW_WALL   aimed at G and front nearest < HIT_DIST   (hit H)
     FOLLOW_WALL -> GO_TO_GOAL    the cone toward G is clear for CLEAR_AHEAD m (or up to G)
     any         -> DONE          d < GOAL_TOL
 
 Bug0 has NO memory: no m-line, no record of H. It decides from the current
-scan only. That is why it can loop for ever in a cup (lesson 8a, frame 7):
+scan only. That is why it can loop for ever in a cup:
 at the opening the way to G looks clear, so it drives back into the cup.
 This node does not detect that loop. Bug0 cannot: it remembers nothing.
 """

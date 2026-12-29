@@ -1,5 +1,6 @@
 // ros2_robotics_course — turtle_motion_cpp/src/go_to_goal.cpp
-// Lesson 1c: go to a goal in C++. A subscriber gives the pose, a timer runs the P controller.
+// Lesson "Turtlesim Motion in C++":
+// Go to a goal in C++. A subscriber gives the pose, a timer runs the P controller.
 // Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 //
 //   ros2 run turtlesim turtlesim_node

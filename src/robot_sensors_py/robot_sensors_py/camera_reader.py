@@ -1,5 +1,5 @@
 # ros2_robotics_course — robot_sensors_py/camera_reader.py
-# Lesson 2f: read /camera/image_raw and /camera/camera_info without OpenCV:
+# Lesson "RGB Cameras": read /camera/image_raw and /camera/camera_info without OpenCV:
 # image size, encoding, step, the bytes of the center pixel, and fx, cx.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #

@@ -1,5 +1,6 @@
 # ros2_robotics_course — robot_sensors_py/imu_reader.py
-# Lesson 2c: read /imu and print the heading, the turn rate and the forward acceleration.
+# Lesson "The Inertial Measurement Unit":
+# Read /imu and print the heading, the turn rate and the forward acceleration.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #
 #   ros2 launch turtlebot3_gazebo turtlebot3_world.launch.py

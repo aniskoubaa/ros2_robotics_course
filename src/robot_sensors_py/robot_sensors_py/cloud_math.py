@@ -1,5 +1,6 @@
 # ros2_robotics_course — robot_sensors_py/cloud_math.py
-# Lesson 2i: LiDAR time of flight, PointCloud2 sizes, grouping scan points, the closest point.
+# Lesson "LiDAR and Point Clouds":
+# LiDAR time of flight, PointCloud2 sizes, grouping scan points, the closest point.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 import math
 

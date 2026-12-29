@@ -1,5 +1,6 @@
 # ros2_robotics_course — turtle_motion_py/drone_altitude.py
-# Lesson 5d: a simulated drone. It listens to /drone/thrust and publishes /drone/altitude.
+# Module "Feedback and PID Control":
+# A simulated drone. It listens to /drone/thrust and publishes /drone/altitude.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #
 #   ros2 run turtle_motion_py drone_altitude

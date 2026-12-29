@@ -1,5 +1,5 @@
 # ros2_robotics_course — turtle_motion_py/mover.py
-# Lesson 1a: publish a constant velocity to turtlesim, twice per second.
+# Lesson "Turtlesim Motion in Python": publish a constant velocity to turtlesim, twice per second.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #
 #   ros2 run turtlesim turtlesim_node
@@ -12,7 +12,7 @@ from geometry_msgs.msg import Twist
 
 class TurtlesimMover(Node):
 
-    LINEAR_SPEED = 0.3    # metres per second, forward
+    LINEAR_SPEED = 0.3    # meters per second, forward
     ANGULAR_SPEED = 0.0   # radians per second, around the z axis
 
     def __init__(self):

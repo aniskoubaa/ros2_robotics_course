@@ -1,5 +1,6 @@
 # ros2_robotics_course — robot_sensors_py/scan_info.py
-# Lessons 2i and 3a-3e: read /scan and print the closest obstacle in front, left, right and back.
+# Module "Laser Scanners":
+# Read /scan and print the closest obstacle in front, left, right and back.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #
 #   ros2 launch turtlebot3_gazebo turtlebot3_world.launch.py

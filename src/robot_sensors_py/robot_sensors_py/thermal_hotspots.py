@@ -1,5 +1,6 @@
 # ros2_robotics_course — robot_sensors_py/thermal_hotspots.py
-# Lesson 4f: find hot spots in a 16-bit thermal image; publish a false-color picture.
+# Lesson "Thermal Images: Finding the Hot Spot":
+# Find hot spots in a 16-bit thermal image; publish a false-color picture.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #
 #   ros2 run robot_sensors_py thermal_hotspots --ros-args -p topic:=/thermal/image

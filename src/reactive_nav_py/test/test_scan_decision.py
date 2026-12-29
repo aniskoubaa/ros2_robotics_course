@@ -1,8 +1,8 @@
 # ros2_robotics_course — reactive_nav_py/test/test_scan_decision.py
-# The decision of lesson 7a: drive, turn or stop from three sectors.
+# The decision of lesson "Reading the Laser Scan": drive, turn or stop from three sectors.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 
-"""The decision of lesson 7a: drive, turn or stop from three sectors."""
+"""The decision of lesson "Reading the Laser Scan": drive, turn or stop from three sectors."""
 
 import math
 

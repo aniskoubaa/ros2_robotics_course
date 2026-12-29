@@ -5,14 +5,14 @@
 """
 Read the laser scan and print what the robot should do. It does not move the robot.
 
-Course 2, lesson 7a: the first half of obstacle avoidance.
+Course 2, lesson "Reading the Laser Scan": the first half of obstacle avoidance.
 
     ros2 launch turtlebot3_gazebo turtlebot3_world.launch.py   # terminal 1
     ros2 run reactive_nav_py scan_decision                     # terminal 2
     ros2 run turtlebot3_teleop teleop_keyboard                 # terminal 3: you drive
 
 360 ranges -> three sectors -> the nearest range of each -> one decision.
-obstacle_avoider (lesson 7b) uses the same sectors and the same distance, and
+obstacle_avoider (the next lesson) uses the same sectors and the same distance, and
 it sends the velocity too.
 """
 

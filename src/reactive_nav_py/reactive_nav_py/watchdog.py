@@ -5,7 +5,7 @@
 """
 No scan, no motion: a staleness test with an injectable clock.
 
-Course 2, lessons 7b and 8d. The node calls fed() in its scan callback and
+Course 2: obstacle avoidance and the Bug2 node. The node calls fed() in its scan callback and
 stale() from a 10 Hz timer; when stale() is True it publishes zero velocity.
 The clock is a parameter so the 0.5 s rule is tested without waiting.
 """

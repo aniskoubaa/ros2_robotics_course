@@ -5,10 +5,10 @@
 """
 What Bug0, Bug1 and Bug2 share: the numbers, go-to-goal and wall following.
 
-Course 2, module 8 (lessons 8a to 8d). Pure Python, no ROS import, so every
+Course 2, module "Bug Algorithms". Pure Python, no ROS import, so every
 rule is tested without a simulator.
 
-The three algorithms differ in ONE place only, the leave rule (lesson 8a):
+The three algorithms differ in ONE place only, the leave rule:
     Bug0   leave as soon as the way to G is clear
     Bug1   go round the whole obstacle, then leave at the closest point Q
     Bug2   leave on the m-line, at a point closer to G than the hit point H
@@ -22,12 +22,12 @@ HIT_DIST = 0.45      # m: front closer than this is a hit
 WALL_DIST = 0.35     # m: keep the wall this far from the robot
 WALL_AHEAD = 0.60    # m: while following, turn away when the front is closer
 WALL_LOST = 0.80     # m: wall side farther than this: the wall is lost
-KP_WALL = 1.5        # rad/s per metre of wall-distance error
+KP_WALL = 1.5        # rad/s per meter of wall-distance error
 LOOP_ARM = 0.50      # m: go this far from H before "back at H" counts
 POINT_TOL = 0.20     # m: this close to a point is "at" the point
 V_MAX, W_MAX = 0.15, 1.0
 
-# Sectors in degrees, 0 = ahead, + = left (the same convention as lesson 7b).
+# Sectors in degrees, 0 = ahead, + = left (the same convention as the obstacle avoider).
 # The side sectors reach forward to 45 degrees: a narrower one (-110..-70)
 # did not see a corner coming from the front right, and the robot passed
 # 1 cm from it after rounding the end of a thin wall (mini-world test).
@@ -72,7 +72,7 @@ def dist_to_mline(start, goal, p):
 
 
 def go_to_goal(pose, goal, d):
-    """P-controller of lesson 1f: turn toward G, drive when roughly aimed."""
+    """P-controller of lesson "Go to Goal": turn toward G, drive when roughly aimed."""
     x, y, yaw = pose
     angle_error = wrap(math.atan2(goal[1] - y, goal[0] - x) - yaw)
     omega = clamp(2.0 * angle_error, W_MAX)

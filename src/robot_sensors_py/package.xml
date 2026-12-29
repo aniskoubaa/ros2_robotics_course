@@ -3,7 +3,7 @@
 <package format="3">
   <name>robot_sensors_py</name>
   <version>1.0.0</version>
-  <description>Reading robot sensors: odometry, IMU, laser scan, and a camera color filter with OpenCV (course 2, modules 2 to 4)</description>
+  <description>Reading robot sensors: odometry, IMU, laser scan, and a camera color filter with OpenCV (course 2: sensors, laser scanners and computer vision)</description>
   <maintainer email="anis.koubaa@gmail.com">Anis Koubaa</maintainer>
   <license>CC-BY-NC-SA-4.0</license>
 

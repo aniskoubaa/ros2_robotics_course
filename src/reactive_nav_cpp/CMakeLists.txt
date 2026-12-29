@@ -1,5 +1,5 @@
 # ros2_robotics_course — reactive_nav_cpp/CMakeLists.txt
-# Course 2, module 7: the obstacle avoider in C++.
+# Course 2, module "Reactive Obstacle Avoidance": the obstacle avoider in C++.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 cmake_minimum_required(VERSION 3.8)
 project(reactive_nav_cpp)

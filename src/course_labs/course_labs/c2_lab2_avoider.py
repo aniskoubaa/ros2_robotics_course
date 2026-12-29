@@ -12,7 +12,8 @@ Lab c2_lab2: a TurtleBot3 that wanders in the arena without hitting anything.
 
 Test your TODOs without the simulator:   ./course check c2_lab2
 
-This is REACTIVE navigation (course 2, lesson 7b): no map, no goal, no
+This is REACTIVE navigation (course 2, lesson
+"Obstacle Avoidance on TurtleBot3"): no map, no goal, no
 memory. Every scan, the robot does the same three steps:
 
     SENSE   one SectorReport for front, left and right     <-- TODO 1 and TODO 2
@@ -22,7 +23,7 @@ memory. Every scan, the robot does the same three steps:
 Your avoider improves on the lesson's in one way: in FORWARD it slows down
 when something is ahead, and it steers a little toward the more open side.
 
-Rules you must keep (lesson 7b):
+Rules you must keep (lesson "Obstacle Avoidance on TurtleBot3"):
   * a sector with too few valid or no-return beams is UNKNOWN, never clear:
     the robot stops (a covered laser must not look like open space)
   * two thresholds (STOP_DIST < CLEAR_DIST): hysteresis, no stop-go-stop
@@ -49,7 +50,7 @@ SLOW_DIST = 1.20      # m: from here down to STOP_DIST, drive slower
 FORWARD_SPEED = 0.18  # m/s (the Burger's maximum is 0.22)
 MIN_SPEED = 0.06      # m/s: the slowest forward speed
 TURN_SPEED = 0.8      # rad/s
-SIDE_GAIN = 0.4       # rad/s per metre of (left - right): steer to open space
+SIDE_GAIN = 0.4       # rad/s per meter of (left - right): steer to open space
 MIN_KNOWN_FRACTION = 0.5
 
 FRONT = (-20.0, 20.0)  # degrees, 0 = ahead, + = left
@@ -64,7 +65,7 @@ FORWARD, TURN = 'FORWARD', 'TURN'
 def classify_range(r, range_min, range_max):
     """Return VALID, NO_RETURN or INVALID for one range reading.
 
-    TODO 1a (lesson 7b, scan_sectors.py):
+    TODO 1a (lesson "Obstacle Avoidance on TurtleBot3", scan_sectors.py):
       nan                         -> INVALID   (the sensor does not know)
       +inf                        -> NO_RETURN (nothing within range_max)
       range_min <= r <= range_max -> VALID
@@ -134,7 +135,7 @@ class Avoider:
     def decide(self, front, left, right):
         """Return (v, omega) from three SectorReports.
 
-        TODO 3 (lesson 7b, avoid_logic.py, plus two improvements):
+        TODO 3 (lesson "Obstacle Avoidance on TurtleBot3", avoid_logic.py, plus two improvements):
           3a. front.status(STOP_DIST) is UNKNOWN -> return (0.0, 0.0), keep the state.
           3b. FORWARD and front.nearest < STOP_DIST -> state TURN, and choose
               turn_dir ONCE: +1.0 if open(left) >= open(right), else -1.0,

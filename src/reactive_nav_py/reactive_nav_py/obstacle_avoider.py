@@ -5,7 +5,7 @@
 """
 Reactive obstacle avoidance for TurtleBot3: the thin ROS node.
 
-Course 2, lesson 7b.
+Course 2, lesson "Obstacle Avoidance on TurtleBot3".
 
     ros2 launch turtlebot3_gazebo turtlebot3_world.launch.py   # terminal 1
     ros2 run reactive_nav_py obstacle_avoider                     # terminal 2

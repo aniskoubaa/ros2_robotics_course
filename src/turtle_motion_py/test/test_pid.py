@@ -1,5 +1,6 @@
 # ros2_robotics_course — test/test_pid.py
-# Lesson 5d on the drone: P stops short, PI reaches the setpoint, D reduces the overshoot.
+# Lesson "PID in Python, and How to Tune It", on the drone:
+# P stops short, PI reaches the setpoint, D reduces the overshoot.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 from turtle_motion_py.pid import PID, DroneAltitude, G
 

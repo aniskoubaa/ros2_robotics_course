@@ -1,5 +1,6 @@
 # ros2_robotics_course — robot_sensors_py/diff_drive.py
-# Lesson 2b: differential-drive kinematics, forward, inverse, and one integration step.
+# Lesson "Differential Drive Kinematics":
+# Differential-drive kinematics, forward, inverse, and one integration step.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #
 # No ROS in this file, so it can be tested with plain pytest.

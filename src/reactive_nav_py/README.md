@@ -1,7 +1,7 @@
-# reactive_nav_py: reactive obstacle avoidance (course 2, module 7)
+# reactive_nav_py: reactive obstacle avoidance (course 2, module "Reactive Obstacle Avoidance")
 
 A TurtleBot3 drives around without a map and without a goal, and never touches anything. It only
-reads its laser. Lesson 7b explains every line.
+reads its laser. Lesson "Obstacle Avoidance on TurtleBot3" explains every line.
 
 ```bash
 ros2 launch course_worlds avoid_world.launch.py      # terminal 1: the arena in Gazebo
@@ -16,7 +16,7 @@ ros2 run reactive_nav_py obstacle_avoider            # terminal 2
 | `avoid_logic.py` | Two states, FORWARD and TURN. Turn below 0.50 m, drive again above 0.70 m (hysteresis). The turn side is chosen once. An unknown front stops the robot. |
 | `watchdog.py` | No scan for 0.5 s: the robot is blind, so it stops. |
 | `cmd_vel.py` | Publishes the type `/cmd_vel` really carries (`TwistStamped` on the Jazzy TurtleBot3, `Twist` on turtlesim): a publisher of the wrong type matches nobody and prints no error. |
-| `scan_decision.py` | Lesson 7a: reads the scan and prints `DRIVE`, `TURN LEFT`, `TURN RIGHT` or `STOP`. It uses the sectors and the 0.50 m of the avoider, and it does not move the robot. |
+| `scan_decision.py` | Lesson "Reading the Laser Scan": reads the scan and prints `DRIVE`, `TURN LEFT`, `TURN RIGHT` or `STOP`. It uses the sectors and the 0.50 m of the avoider, and it does not move the robot. |
 | `obstacle_avoider.py` | The thin node: one scan in, one command out; a 10 Hz timer for the watchdog; zero velocity five times on Ctrl+C or SIGTERM. |
 | `fake_scan.py` | A test tool: publishes a synthetic `/scan` (`pattern:=covered`, `below_min`, `no_return`, `wall`, `open`; `stop_after:=3.0`). |
 

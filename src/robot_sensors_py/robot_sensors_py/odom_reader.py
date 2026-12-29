@@ -1,5 +1,6 @@
 # ros2_robotics_course — robot_sensors_py/odom_reader.py
-# Lesson 2a/2d: read /odom from the TurtleBot3 and print x, y and the heading (yaw).
+# Lessons "Encoders and Odometry" and "GPS and Odometry":
+# Read /odom from the TurtleBot3 and print x, y and the heading (yaw).
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #
 #   ros2 launch turtlebot3_gazebo turtlebot3_world.launch.py

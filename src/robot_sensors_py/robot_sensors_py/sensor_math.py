@@ -1,5 +1,5 @@
 # ros2_robotics_course — robot_sensors_py/sensor_math.py
-# The small math of modules 2 and 3: quaternion to yaw, and the closest valid range in a sector.
+# Small math for the sensor lessons: quaternion to yaw, the closest valid range in a sector.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #
 # No ROS in this file, so it can be tested with plain pytest.

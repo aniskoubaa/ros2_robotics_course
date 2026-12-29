@@ -1,5 +1,5 @@
 # ros2_robotics_course — robot_sensors_py/vision.py
-# Lesson 4c: color filtering and contours with OpenCV, without ROS.
+# Lesson "Color Filtering with HSV": color filtering and contours with OpenCV, without ROS.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #
 #   BGR image -> HSV -> inRange mask -> largest contour -> center (cx, cy)

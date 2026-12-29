@@ -1,5 +1,6 @@
 // ros2_robotics_course — turtle_motion_cpp/src/mover_timed.cpp
-// Lesson 1c: move turtlesim forward and stop after a distance, measured with std::chrono.
+// Lesson "Turtlesim Motion in C++":
+// Move turtlesim forward and stop after a distance, measured with std::chrono.
 // Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 //
 //   ros2 run turtlesim turtlesim_node

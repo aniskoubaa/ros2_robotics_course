@@ -1,5 +1,6 @@
 # ros2_robotics_course — robot_sensors_py/image_filters.py
-# Lesson 4d: the most used OpenCV filters: blur, morphology, edges, circles.
+# Lessons "OpenCV Filters" and "Edges and Circles":
+# The most used OpenCV filters: blur, morphology, edges, circles.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #
 # No ROS in this file, so it can be tested with plain pytest.

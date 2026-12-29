@@ -1,5 +1,6 @@
 # ros2_robotics_course — robot_sensors_py/depth_processing.py
-# Lesson 4e: depth images with NumPy, OpenCV and Open3D: meters, holes,
+# Lessons on depth images and point clouds:
+# Depth images with NumPy, OpenCV and Open3D: meters, holes,
 # the closest obstacle ahead, 3D points, and removing the floor.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #

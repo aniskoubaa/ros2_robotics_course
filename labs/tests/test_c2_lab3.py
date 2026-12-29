@@ -75,7 +75,7 @@ def test_todo4_back_at_hit(armed, from_hit, back):
     assert lab.is_back_at_hit(armed, from_hit) is back
 
 
-# ---- the whole Bug2 in the mini world (lesson 8a's cup) ---------------------------
+# ---- the whole Bug2 in the mini world (the cup) ---------------------------
 def run(goal, walls, max_time=600.0):
     from mini_world import scan_at
     from reactive_nav_py.scan_sectors import scan_sector

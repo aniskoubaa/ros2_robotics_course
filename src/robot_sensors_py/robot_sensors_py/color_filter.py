@@ -1,5 +1,5 @@
 # ros2_robotics_course — robot_sensors_py/color_filter.py
-# Lessons 4a-4c: cv_bridge + OpenCV. Find a colored object in the robot camera image.
+# Module "Computer Vision": cv_bridge + OpenCV. Find a colored object in the robot camera image.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #
 #   ros2 launch robot_sensors_py camera_world.launch.py

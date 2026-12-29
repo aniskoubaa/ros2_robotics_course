@@ -5,8 +5,8 @@ obstacle that stands in the way, with the Bug2 algorithm. Then it proves that it
 up: when the goal is inside a closed room, it goes once round the room and stops with
 `UNREACHABLE`.
 
-**Lessons it applies:** 8a (Bug0, Bug1 and the leave rule), 8b (Bug2 and the m-line), 8c (the
-Bug2 node: states and sensing), 8d (running Bug2 on TurtleBot3, the unreachable goal).
+**Lessons it applies:** the module *Bug Algorithms*: from *A Goal Behind an Obstacle* to
+*Run Bug2 on TurtleBot3* (the leave rule, the m-line, the states, the unreachable goal).
 
 **You will write:** four small functions (TODO 1–4) in
 `src/course_labs/course_labs/c2_lab3_bug2.py`.
@@ -28,7 +28,7 @@ The world (`ros2 launch course_worlds bug_world.launch.py`):
 
 ![the bug arena: the orange cup between S and G, the purple closed room above](images/c2_bug_arena.png)
 
-| Thing | Where (metres, odom frame = world frame) |
+| Thing | Where (meters, odom frame = world frame) |
 |---|---|
 | Start S (blue pad) | (0, 0), facing +x |
 | Goal G (yellow pad) | (5, 0), behind the cup |
@@ -38,7 +38,7 @@ The world (`ros2 launch course_worlds bug_world.launch.py`):
 ## Bug2 in four functions
 
 ```
-GO_TO_GOAL   turn toward G, drive when roughly aimed (lesson 1f)           written for you
+GO_TO_GOAL   turn toward G, drive when roughly aimed (lesson "Go to Goal") written for you
              front closer than HIT_DIST (0.45 m) -> remember H, FOLLOW_WALL
 FOLLOW_WALL  keep the obstacle on the RIGHT at WALL_DIST (0.35 m)          TODO 2
              leave when: armed, on the m-line, closer to G than H by 0.10   TODO 1 and 3

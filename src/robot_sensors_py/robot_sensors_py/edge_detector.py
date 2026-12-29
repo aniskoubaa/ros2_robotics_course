@@ -1,5 +1,6 @@
 # ros2_robotics_course — robot_sensors_py/edge_detector.py
-# Lesson 4d: subscribe to the camera, publish its Canny edges and the circles it finds.
+# Lesson "Edges and Circles":
+# Subscribe to the camera, publish its Canny edges and the circles it finds.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #
 #   ros2 launch robot_sensors_py camera_world.launch.py

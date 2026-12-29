@@ -3,7 +3,7 @@
 <package format="3">
   <name>turtle_motion_py</name>
   <version>1.0.0</version>
-  <description>Moving the turtlesim robot: velocity, stopping conditions, pose, go to goal, spiral, grid, and PID control (course 2, modules 1 and 5)</description>
+  <description>Moving the turtlesim robot: velocity, stopping conditions, pose, go to goal, spiral, grid, and PID control (course 2: Moving the Turtle, and PID control)</description>
   <maintainer email="anis.koubaa@gmail.com">Anis Koubaa</maintainer>
   <license>CC-BY-NC-SA-4.0</license>
 

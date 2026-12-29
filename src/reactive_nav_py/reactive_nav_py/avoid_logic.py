@@ -5,7 +5,7 @@
 """
 The obstacle avoider's decision: two states, two thresholds, one safety gate.
 
-Course 2, lesson 7b. Pure Python: one scan's sector reports in, one
+Course 2, lesson "Obstacle Avoidance on TurtleBot3". Pure Python: one scan's sector reports in, one
 (v, omega) command out, plus the reason, so the rule is tested headless.
 
     FORWARD -> TURN      front nearest < STOP_DIST    (side chosen once)

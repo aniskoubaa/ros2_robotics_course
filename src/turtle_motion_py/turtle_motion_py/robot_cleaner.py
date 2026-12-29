@@ -1,5 +1,6 @@
 # ros2_robotics_course — turtle_motion_py/robot_cleaner.py
-# Lessons 1e-1h: the RoboCleaner. move, rotate, go_to_goal, spiral and grid on turtlesim.
+# Module "Moving the Turtle":
+# The RoboCleaner. move, rotate, go_to_goal, spiral and grid on turtlesim.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #
 #   ros2 run turtlesim turtlesim_node
@@ -9,12 +10,12 @@
 #   ros2 run turtle_motion_py grid --ros-args -p lane:=2.0
 #
 # This is the corrected version of the code on the slides. What changed:
-#   * go_to_goal: the heading error is wrapped into [-pi, pi] (lesson 1f).
+#   * go_to_goal: the heading error is wrapped into [-pi, pi] (lesson "Go to Goal").
 #   * rotate: the angle turned is added up step by step, so it still works
-#     when theta jumps from +pi to -pi (lesson 1f).
-#   * spiral: the loop test uses "and": stop at the FIRST margin (lesson 1h).
+#     when theta jumps from +pi to -pi (lesson "Go to Goal").
+#   * spiral: the loop test uses "and": stop at the FIRST margin (lesson "Spiral and Grid Motion").
 #   * grid: speeds respect the limits of move() and rotate(), and rotate() gets
-#     the angle first, then the speed, as it is declared (lesson 1h).
+#     the angle first, then the speed, as it is declared (lesson "Spiral and Grid Motion").
 #   * every method publishes a zero velocity when it ends or on Ctrl-C.
 import math
 import time
@@ -78,7 +79,7 @@ class RoboCleaner(Node):
 
     # --------------------------------------------------------------- move --
     def move(self, speed, distance, is_forward):
-        """Drive straight for `distance` metres. Closed loop: uses the pose."""
+        """Drive straight for `distance` meters. Closed loop: uses the pose."""
         if abs(speed) > self.MAX_LINEAR_SPEED:
             self.get_logger().error(
                 f'Linear speed must be lower than {self.MAX_LINEAR_SPEED}!')
@@ -221,6 +222,6 @@ def main_spiral(args=None):
 
 def main_grid(args=None):
     def task(cleaner):
-        lane = cleaner.declare_parameter('lane', 1.0).value      # metres between lanes
+        lane = cleaner.declare_parameter('lane', 1.0).value      # meters between lanes
         cleaner.grid(lane=lane)
     run(task)

@@ -15,7 +15,7 @@ from rclpy.signals import SignalHandlerOptions
 from geometry_msgs.msg import Twist
 from turtlesim.msg import Pose
 
-K_LINEAR = 1.0                    # (m/s) per metre of distance error
+K_LINEAR = 1.0                    # (m/s) per meter of distance error
 K_ANGULAR = 4.0                   # (rad/s) per radian of heading error
 MAX_LINEAR = 2.0                  # m/s
 MAX_ANGULAR = 3.0                 # rad/s

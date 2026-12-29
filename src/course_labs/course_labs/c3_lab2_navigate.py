@@ -37,7 +37,7 @@ def world_to_cell(x, y, origin_x, origin_y, resolution):
     # TODO 1: the cell is the distance from the map origin, counted in cells.
     #   col = floor((x - origin_x) / resolution), the same for row with y.
     #   Use math.floor and int(). Lesson 5a in reverse: origin (-5.0, -3.0), resolution 0.1,
-    #   the point (2.05, 1.05) (the centre of the cell) -> cell (70, 40).
+    #   the point (2.05, 1.05) (the center of the cell) -> cell (70, 40).
     return 0, 0
 
 

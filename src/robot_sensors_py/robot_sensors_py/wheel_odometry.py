@@ -1,5 +1,6 @@
 # ros2_robotics_course — robot_sensors_py/wheel_odometry.py
-# Lesson 2b: our own odometry from the wheel speeds in /joint_states, printed next to /odom.
+# Lesson "Differential Drive Kinematics":
+# Our own odometry from the wheel speeds in /joint_states, printed next to /odom.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #
 #   ros2 launch turtlebot3_gazebo turtlebot3_world.launch.py

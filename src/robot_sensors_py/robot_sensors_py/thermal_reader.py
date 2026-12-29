@@ -1,5 +1,5 @@
 # ros2_robotics_course — robot_sensors_py/thermal_reader.py
-# Lesson 2h: read a 16-bit thermal image and print the hottest spot in Celsius.
+# Lesson "Thermal Cameras": read a 16-bit thermal image and print the hottest spot in Celsius.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #
 #   ros2 run robot_sensors_py thermal_reader --ros-args -p topic:=/thermal/image

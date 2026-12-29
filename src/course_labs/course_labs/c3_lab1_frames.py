@@ -24,7 +24,7 @@ def quaternion_to_yaw(x, y, z, w):
 
 # ---- TODO 3 -----------------------------------------------------------------
 def beam_to_point(distance, angle):
-    """Return (x, y) of a laser beam: `distance` metres at `angle` radians from x."""
+    """Return (x, y) of a laser beam: `distance` meters at `angle` radians from x."""
     # TODO 3: polar -> Cartesian. x = distance cos(angle), y = distance sin(angle).
     raise NotImplementedError('TODO 3: beam_to_point')
 

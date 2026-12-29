@@ -2,7 +2,8 @@
 // Reactive obstacle avoidance for TurtleBot3 in C++: the thin ROS node.
 // Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 //
-// Course 2, lesson 7b (C++ version of reactive_nav_py/obstacle_avoider.py).
+// Course 2, lesson "Obstacle Avoidance on TurtleBot3"
+// (C++ version of reactive_nav_py/obstacle_avoider.py).
 //
 //   ros2 launch course_worlds avoid_world.launch.py        # terminal 1
 //   ros2 run reactive_nav_cpp obstacle_avoider              # terminal 2

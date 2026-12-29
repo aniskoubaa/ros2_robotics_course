@@ -1,5 +1,6 @@
 # ros2_robotics_course — turtle_motion_py/pose_reader.py
-# Lesson 1e: subscribe to /turtle1/pose and keep the latest pose in a RobotPose.
+# Lesson "Robot Pose and Distance":
+# Subscribe to /turtle1/pose and keep the latest pose in a RobotPose.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #
 #   ros2 run turtle_motion_py pose_reader

@@ -17,7 +17,7 @@ setup(
     zip_safe=True,
     maintainer='Anis Koubaa',
     maintainer_email='anis.koubaa@gmail.com',
-    description='Moving the turtlesim robot and PID control (course 2, modules 1 and 5)',
+    description='Moving the turtlesim robot and PID control (course 2)',
     license='CC-BY-NC-SA-4.0',
     extras_require={'test': ['pytest']},
     entry_points={

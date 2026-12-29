@@ -1,8 +1,8 @@
 # ros2_robotics_course — course_worlds/test/test_worlds.py
-# The worlds parse, and the bug arena has the geometry lesson 8a describes.
+# The worlds parse, and the bug arena has the geometry the lessons describe.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 
-"""The worlds parse, and the bug arena has the geometry lesson 8a describes."""
+"""The worlds parse, and the bug arena has the geometry the lessons describe."""
 
 import pathlib
 import xml.etree.ElementTree as ET
@@ -24,8 +24,8 @@ def boxes(world):
     return out
 
 
-def test_both_worlds_parse():
-    for w in ('bug_arena', 'avoid_arena'):
+def test_all_worlds_parse():
+    for w in ('bug_arena', 'avoid_arena', 'box_arena', 'spiral_arena', 'comb_arena'):
         assert boxes(w), w
 
 
@@ -46,3 +46,14 @@ def test_room_is_closed():
     xs = [x for x, y, sx, sy in walls]
     ys = [y for x, y, sx, sy in walls]
     assert min(xs) < 0.0 < max(xs) and min(ys) < 3.2 < max(ys)
+
+
+def crossings(world, goal_x):
+    """Return the walls that the line from (0, 0) to (goal_x, 0) goes through."""
+    return [n for n, (x, y, sx, sy) in boxes(world).items()
+            if y - sy / 2 < 0 < y + sy / 2 and 0 < x < goal_x]
+
+
+def test_line_to_the_goal_crosses_the_walls_of_the_lesson():
+    assert len(crossings('spiral_arena', 4.7)) == 2     # two parts of the spiral
+    assert len(crossings('comb_arena', 7.0)) == 3       # the three teeth

@@ -2,7 +2,8 @@
 // The obstacle avoider's rules in C++: scan sectors and the two-state decision.
 // Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 //
-// Course 2, lesson 7b: the same rules as reactive_nav_py (scan_sectors.py and
+// Course 2, lesson "Obstacle Avoidance on TurtleBot3":
+// The same rules as reactive_nav_py (scan_sectors.py and
 // avoid_logic.py), line for line, so you can compare the two languages.
 // No ROS include: the rules are tested with gtest, without a robot.
 //

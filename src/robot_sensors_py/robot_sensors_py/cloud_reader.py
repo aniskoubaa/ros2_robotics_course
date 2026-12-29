@@ -1,5 +1,6 @@
 # ros2_robotics_course — robot_sensors_py/cloud_reader.py
-# Lesson 2i: read a PointCloud2 and print its size, its valid points and the closest point.
+# Lesson "LiDAR and Point Clouds":
+# Read a PointCloud2 and print its size, its valid points and the closest point.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #
 #   ros2 run robot_sensors_py cloud_reader --ros-args -p topic:=/camera/points

@@ -51,5 +51,5 @@ that? _[answer]_
 **D1.** This controller uses the pose from turtlesim, which is perfect. On a real robot the
 pose comes from odometry. What can go wrong? _[answer]_
 
-**D2.** Lesson 1b moved the turtle "for 3 m" using `speed × time`. Why is the controller of this
+**D2.** Lesson "Stopping Conditions" moved the turtle "for 3 m" using `speed × time`. Why is the controller of this
 lab more reliable? _[answer]_

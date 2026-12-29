@@ -1,5 +1,5 @@
 # ros2_robotics_course — robot_sensors_py/thermal_processing.py
-# Lesson 4f: thermal images with NumPy and OpenCV: Celsius, hot spots, false color, overlay.
+# Lessons on thermal images, NumPy and OpenCV: Celsius, hot spots, false color, overlay.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #
 # No ROS in this file, so it can be tested with plain pytest.

@@ -3,7 +3,7 @@
 <package format="3">
   <name>turtle_motion_cpp</name>
   <version>1.0.0</version>
-  <description>Moving the turtlesim robot in C++: timed motion and go to goal (course 2, lesson 1c)</description>
+  <description>Moving the turtlesim robot in C++: timed motion and go to goal (course 2, lesson "Turtlesim Motion in C++")</description>
   <maintainer email="anis.koubaa@gmail.com">Anis Koubaa</maintainer>
   <license>CC-BY-NC-SA-4.0</license>
 

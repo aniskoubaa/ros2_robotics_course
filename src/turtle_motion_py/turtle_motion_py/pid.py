@@ -1,5 +1,6 @@
 # ros2_robotics_course — turtle_motion_py/pid.py
-# Lesson 5d: a PID controller and the drone-altitude plant, without ROS.
+# Module "Feedback and PID Control":
+# The drone-altitude plant (its dynamics) and a PID controller, without ROS.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 #
 #   u = kp * e  +  ki * (sum of e * dt)  +  kd * (change of e) / dt      e = setpoint - y

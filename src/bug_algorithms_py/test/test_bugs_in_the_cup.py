@@ -1,11 +1,11 @@
 # ros2_robotics_course — bug_algorithms_py/test/test_bugs_in_the_cup.py
-# The three Bugs on the cup of lesson 8a, in the mini world.
+# The three Bugs on the cup, in the mini world.
 # Copyright (c) 2026 Anis Koubaa. Licensed CC BY-NC-SA 4.0.
 
 """
-The three Bugs on the cup of lesson 8a, in the mini world.
+The three Bugs on the cup, in the mini world.
 
-Lesson 8a: Bug0 loops for ever in the cup, Bug1 and Bug2 reach G, and Bug1
+Bug0 loops for ever in the cup, Bug1 and Bug2 reach G, and Bug1
 drives farther than Bug2. A closed box around G: Bug1 and Bug2 stop and say
 UNREACHABLE.
 """
@@ -58,3 +58,14 @@ def test_goal_in_a_closed_box_is_unreachable(algorithm):
     state, events, stats = run_bug(algorithm, walls, S, (2.0, 0.0), max_time=600.0)
     assert state == 'UNREACHABLE', events
     assert stats['min_clearance'] > 0.03
+
+
+@pytest.mark.parametrize('walls, goal, way', [
+    (box(-3, -3, 4, 3) + box(1.2, -0.6, 1.8, 0.6), (3.0, 0.0), 'going on'),
+    (cup(), G, 'going back'),
+])
+def test_bug1_returns_to_q_the_shorter_way(walls, goal, way):
+    # After the lap, Bug1 goes to Q along the shorter part of the lap.
+    _, events, _ = run_bug('bug1', walls, S, goal, max_time=600.0)
+    lap = next(e for e in events if e.startswith('LAP'))
+    assert lap.endswith(way), lap
